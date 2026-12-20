@@ -7300,8 +7300,15 @@ button, input, select, textarea { font-family: var(--f) !important; }
   position: relative !important;
   letter-spacing: -0.005em !important;
 }
+#tab-btn-portal-admin,
 #tab-btn-portal-library-admin,
-#tab-btn-portal-users-admin {
+#tab-btn-portal-users-admin,
+#tab-portal-admin,
+#tab-portal-library-admin,
+#tab-portal-users-admin,
+#module-choice-screen,
+.workspace-switcher,
+.dash-v2-portal-link {
   display: none !important;
 }
 .tab:hover {
@@ -15142,7 +15149,7 @@ button[data-bank-inspect-confirm-not]:hover,
   </div>
 </div>
 
-<div id="module-choice-screen" class="module-choice-screen" aria-label="Chọn khu vực truy cập">
+<div id="module-choice-screen" class="module-choice-screen" aria-label="Chọn khu vực truy cập" style="display:none !important" hidden>
   <div class="module-choice-panel">
     <div class="module-choice-brand">
       <img class="module-choice-logo" src="./assets/brand/Center-logo.png" alt="" onerror="this.style.visibility='hidden'"/>
@@ -15190,13 +15197,6 @@ button[data-bank-inspect-confirm-not]:hover,
       <div class="brand-meta title-block">
         <h1 id="app-main-title">MV Klass</h1>
         <div class="brand-sub" id="app-main-subtitle">Phần mềm quản lí lớp học thông minh</div>
-        <button type="button" class="workspace-switcher" onclick="openStudentPortalModule()" title="Chuyển sang kho tài liệu">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" stroke="currentColor" stroke-width="2"/>
-          </svg>
-          Kho tài liệu
-        </button>
         <div class="date" id="today"></div>
       </div>
     </div>
@@ -15242,14 +15242,6 @@ button[data-bank-inspect-confirm-not]:hover,
       Lịch dạy
     </button>
 
-    <!-- CH?M CÔNG -->
-    <div class="sidebar-section-label" id="sidebar-section-work">Chấm công</div>
-    <button class="tab" id="tab-btn-work" onclick="showTab('work')">
-      <span class="tab-icon" aria-hidden="true">GV</span>
-      Chấm công
-      <span id="tab-work-badge" class="tab-pill" style="display:none">0</span>
-    </button>
-
     <!-- TÀI CHÍNH -->
     <div class="sidebar-section-label" id="sidebar-section-finance">Tài chính</div>
     <button class="tab" id="tab-btn-tuition" onclick="showTab('tuition')">
@@ -15266,18 +15258,6 @@ button[data-bank-inspect-confirm-not]:hover,
     <button class="tab" id="tab-btn-analytics" onclick="showTab('analytics')">
       <span class="tab-icon" aria-hidden="true">TK</span>
       Thống kê
-    </button>
-    <button class="tab" id="tab-btn-portal-admin" onclick="showTab('portal-admin')">
-      <span class="tab-icon" aria-hidden="true">PT</span>
-      Quản trị portal
-    </button>
-    <button class="tab" id="tab-btn-portal-library-admin" onclick="showTab('portal-library-admin')" hidden>
-      <span class="tab-icon" aria-hidden="true">KT</span>
-      Kho tài liệu
-    </button>
-    <button class="tab" id="tab-btn-portal-users-admin" onclick="showTab('portal-users-admin')" hidden>
-      <span class="tab-icon" aria-hidden="true">TK</span>
-      Tài khoản portal
     </button>
     <button class="tab" id="tab-btn-leaderboard" onclick="showTab('leaderboard')">
       <span class="tab-icon" aria-hidden="true">LB</span>
@@ -15340,15 +15320,7 @@ button[data-bank-inspect-confirm-not]:hover,
     <div style="height:70px"></div>
   </div>
 
-  <div id="tab-work" style="display:none">
-    <div id="work-teacher-wrap" style="display:none"></div>
-    <div id="work-admin-wrap" style="display:none"></div>
-  </div>
-
   <div id="tab-classes" style="display:none">
-    <div id="teacher-readonly-hint" class="analytics-muted" style="display:none;margin-bottom:10px">
-      Tài khoản giáo viên chỉ được xem danh sách học viên/lớp được phân công. Chức năng thêm/sửa/xóa và học phí chỉ dành cho admin.
-    </div>
     <div class="rev-toolbar" style="margin-bottom:10px">
       <button type="button" class="btn-sm" onclick="addNewClass('manager')">+ Tạo lớp mới</button>
       <div class="analytics-muted" style="display:flex;align-items:center">Tạo lớp và thiết lập học phí ngay trong form.</div>
@@ -15909,750 +15881,6 @@ button[data-bank-inspect-confirm-not]:hover,
       </div>
     </div>
   </div>
-
-  <!-- --------------------------------------------------------------
-       TAB TR? LÝ ?O — Claude-style redesign
-  -------------------------------------------------------------- -->
-  <style>
-  /* --- Reset scoped to GP shell ----------------------------- */
-  .gp-shell *{ box-sizing:border-box; }
-
-  /* --- Layout shell ------------------------------------------ */
-  .gp-shell{
-    --gp-bg:       #f6faff;
-    --gp-sidebar:  #eef5ff;
-    --gp-surface:  #ffffff;
-    --gp-border:   rgba(11,95,255,0.18);
-    --gp-border2:  rgba(77,163,255,0.16);
-    --gp-text:     #0a2a66;
-    --gp-muted:    #35558f;
-    --gp-muted2:   #6783b5;
-    --gp-accent:   #0B5FFF;
-    --gp-accent-h: rgba(11,95,255,0.10);
-    --gp-user-bg:  #eaf3ff;
-    --gp-hover:    rgba(11,95,255,0.08);
-    --gp-input-bg: #ffffff;
-    --gp-radius:   16px;
-    --gp-font:     "Inter","Segoe UI","Roboto",system-ui,sans-serif;
-    --gp-mono:     "JetBrains Mono","Fira Code",ui-monospace,Consolas,monospace;
-
-    font-family: var(--gp-font);
-    display: flex;
-    height: min(calc(100vh - 110px), 880px);
-    min-height: 460px;
-    background: var(--gp-bg);
-    border: 1px solid var(--gp-border);
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 20px 45px rgba(11,95,255,0.12), 0 0 0 1px rgba(77,163,255,0.22);
-  }
-
-  /* dark-mode aware */
-  body.dark .gp-shell{
-    --gp-bg:       #081a44;
-    --gp-sidebar:  #0b245b;
-    --gp-surface:  #0f2f74;
-    --gp-border:   rgba(125,182,255,0.32);
-    --gp-border2:  rgba(125,182,255,0.24);
-    --gp-text:     #eef5ff;
-    --gp-muted:    #b3cbf4;
-    --gp-muted2:   #95b6e8;
-    --gp-accent:   #4DA3FF;
-    --gp-accent-h: rgba(77,163,255,0.20);
-    --gp-user-bg:  #163a86;
-    --gp-hover:    rgba(125,182,255,0.16);
-    --gp-input-bg: #12306f;
-  }
-
-  /* --- Sidebar ------------------------------------------------ */
-  .gp-sidebar{
-    width: 256px;
-    flex-shrink: 0;
-    background: var(--gp-sidebar);
-    border-right: 1px solid var(--gp-border);
-    display: flex;
-    flex-direction: column;
-    transition: width .22s ease;
-    overflow: hidden;
-  }
-  .gp-sidebar.collapsed{ width: 0; border-right: none; }
-
-  .gp-sidebar-top{
-    padding: 14px 12px 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-shrink: 0;
-    gap: 8px;
-  }
-  .gp-brand{
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--gp-text);
-    letter-spacing: -.01em;
-    white-space: nowrap;
-  }
-  .gp-brand-icon{
-    width: 32px; height: 32px;
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-  .gp-brand-icon .mvk-ai-brand-robot{
-    width: 24px;
-    height: 24px;
-    display: block;
-    object-fit: contain;
-  }
-  .gp-icon-btn{
-    width: 30px; height: 30px;
-    border: none; background: transparent;
-    border-radius: 7px;
-    color: var(--gp-muted);
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: background .15s, color .15s;
-    font-size: 15px;
-    flex-shrink: 0;
-  }
-  .gp-icon-btn:hover{ background: var(--gp-hover); color: var(--gp-text); }
-  .gp-icon-btn svg{ width:17px; height:17px; display:block; }
-
-  .gp-new-btn{
-    margin: 0 12px 8px;
-    padding: 9px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--gp-border);
-    background: var(--gp-surface);
-    color: var(--gp-text);
-    font-family: var(--gp-font);
-    font-size: 13.5px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex; align-items: center; gap: 8px;
-    transition: background .15s, border-color .15s, box-shadow .15s;
-    flex-shrink: 0;
-  }
-  .gp-new-btn:hover{
-    background: var(--gp-surface);
-    border-color: rgba(0,0,0,0.14);
-    box-shadow: 0 1px 6px rgba(0,0,0,0.07);
-  }
-  .gp-new-btn svg{ width:14px; height:14px; flex-shrink:0; }
-
-  .gp-conv-scroll{
-    flex: 1;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: 2px 8px 12px;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(0,0,0,0.12) transparent;
-  }
-  .gp-conv-scroll::-webkit-scrollbar{ width:4px; }
-  .gp-conv-scroll::-webkit-scrollbar-track{ background:transparent; }
-  .gp-conv-scroll::-webkit-scrollbar-thumb{ background:rgba(0,0,0,0.15); border-radius:4px; }
-
-  .gp-conv-group-label{
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .05em;
-    text-transform: uppercase;
-    color: var(--gp-muted2);
-    padding: 12px 8px 4px;
-    user-select: none;
-  }
-  .gp-conv-item{
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 10px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background .13s;
-    position: relative;
-  }
-  .gp-conv-item:hover{ background: var(--gp-hover); }
-  .gp-conv-item.active{
-    background: rgba(77,163,255,0.16);
-  }
-  .gp-conv-item.active::before{
-    content:'';
-    position:absolute; left:0; top:20%; bottom:20%;
-    width:3px; border-radius:0 3px 3px 0;
-    background:var(--gp-accent);
-  }
-  .gp-conv-title{
-    flex:1; min-width:0;
-    font-size: 13.5px;
-    font-weight: 500;
-    color: var(--gp-text);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    line-height: 1.4;
-  }
-  .gp-conv-item.active .gp-conv-title{ font-weight:600; color:var(--gp-accent); }
-  .gp-conv-del{
-    flex-shrink:0;
-    width:22px; height:22px;
-    border:none; background:transparent;
-    border-radius:5px;
-    color:var(--gp-muted2);
-    font-size:13px; line-height:1;
-    cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-    opacity:0;
-    transition:opacity .13s, background .13s, color .13s;
-  }
-  .gp-conv-item:hover .gp-conv-del{ opacity:1; }
-  .gp-conv-del:hover{ background:rgba(77,163,255,0.18); color:var(--gp-accent); }
-
-  /* --- Main area ---------------------------------------------- */
-  .gp-main{
-    flex:1; min-width:0;
-    display:flex; flex-direction:column;
-    background: var(--gp-bg);
-    overflow:hidden;
-  }
-
-  /* top bar */
-  .gp-topbar{
-    height:52px;
-    border-bottom:1px solid var(--gp-border);
-    display:flex; align-items:center; justify-content:space-between;
-    padding: 0 16px;
-    background: var(--gp-bg);
-    gap:10px;
-    flex-shrink:0;
-  }
-  .gp-topbar-left{
-    display:flex; align-items:center; gap:6px;
-  }
-  .gp-topbar-title{
-    font-size:14px; font-weight:600; color:var(--gp-text);
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-    max-width:260px;
-  }
-  .gp-topbar-right{
-    display:flex; align-items:center; gap:2px;
-    flex-shrink:0;
-  }
-  .gp-model-badge{
-    font-size:11.5px; font-weight:600;
-    color:var(--gp-muted);
-    padding:3px 8px;
-    border-radius:20px;
-    border:1px solid var(--gp-border);
-    white-space:nowrap;
-    letter-spacing:.01em;
-    background: linear-gradient(180deg, #ffffff, #edf4ff);
-    cursor:default;
-    transition:border-color .15s;
-  }
-  .gp-model-badge:hover{ border-color:rgba(0,0,0,0.16); color:var(--gp-text); }
-
-  /* messages body */
-  .gp-messages-wrap{
-    flex:1; min-height:0;
-    overflow-y:auto; overflow-x:hidden;
-    scroll-behavior:smooth;
-    scrollbar-width:thin;
-    scrollbar-color:rgba(0,0,0,0.10) transparent;
-  }
-  .gp-messages-wrap::-webkit-scrollbar{ width:5px; }
-  .gp-messages-wrap::-webkit-scrollbar-track{ background:transparent; }
-  .gp-messages-wrap::-webkit-scrollbar-thumb{ background:rgba(0,0,0,0.13); border-radius:4px; }
-
-  .gp-messages-inner{
-    max-width: 740px;
-    margin: 0 auto;
-    padding: 24px 20px 32px;
-    display:flex; flex-direction:column; gap:0;
-  }
-
-  /* Welcome screen */
-  .gp-welcome{
-    display:flex; flex-direction:column; align-items:center;
-    padding: 48px 20px 24px;
-    text-align:center;
-    animation: gp-fade-up .4s ease both;
-  }
-  .gp-welcome-icon{
-    width:60px; height:60px;
-    border-radius:16px;
-    display:flex; align-items:center; justify-content:center;
-    margin-bottom:20px;
-    padding:0;
-    overflow:hidden;
-    background:none;
-    box-shadow: 0 8px 22px rgba(11,95,255,.22);
-  }
-  .gp-welcome-icon .mvk-ai-welcome-tile{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
-    border-radius:16px;
-  }
-  .gp-welcome-title{
-    font-size:26px; font-weight:700;
-    color:var(--gp-text);
-    letter-spacing:-.02em;
-    line-height:1.25;
-    margin-bottom:10px;
-  }
-  .gp-welcome-sub{
-    font-size:15px; color:var(--gp-muted);
-    line-height:1.6; max-width:440px; margin-bottom:36px;
-  }
-  .gp-suggestion-grid{
-    display:grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap:10px;
-    width:100%;
-    max-width:520px;
-  }
-  .gp-suggestion{
-    padding:14px 16px;
-    border:1px solid var(--gp-border);
-    border-radius:12px;
-    background:var(--gp-surface);
-    cursor:pointer;
-    text-align:left;
-    transition:border-color .15s, background .15s, box-shadow .15s, transform .15s;
-    display:flex; flex-direction:column; gap:4px;
-  }
-  .gp-suggestion:hover{
-    border-color:rgba(77,163,255,.55);
-    background:rgba(77,163,255,.08);
-    box-shadow:0 6px 16px rgba(11,95,255,.12);
-    transform:translateY(-1px);
-  }
-  .gp-suggestion-icon{ font-size:18px; margin-bottom:2px; }
-  .gp-suggestion-text{
-    font-size:13.5px; font-weight:600; color:var(--gp-text); line-height:1.35;
-  }
-  .gp-suggestion-hint{
-    font-size:12px; color:var(--gp-muted); line-height:1.4;
-  }
-
-  /* Message rows */
-  .gp-msg-row{
-    display:flex;
-    padding: 6px 0;
-    animation: gp-msg-in .28s ease-out both;
-  }
-  .gp-msg-row.user{ justify-content:flex-end; }
-  .gp-msg-row.assistant{ justify-content:flex-start; align-items:flex-start; gap:12px; }
-
-  /* Avatar */
-  .gp-avatar{
-    width:28px; height:28px;
-    border-radius:8px;
-    flex-shrink:0;
-    margin-top:4px;
-    display:flex; align-items:center; justify-content:center;
-    font-size:13px; font-weight:700;
-  }
-  .gp-avatar.ai{
-    background:linear-gradient(135deg,#0B5FFF,#4DA3FF);
-    color:#fff;
-    box-shadow:0 4px 12px rgba(11,95,255,.22);
-    font-size:0;
-    line-height:0;
-  }
-  .gp-avatar.ai .mvk-ai-avatar-bot{
-    width: 20px;
-    height: 20px;
-    display: block;
-    object-fit: contain;
-    margin:auto;
-  }
-  .gp-avatar.user{
-    background:var(--gp-user-bg);
-    color:var(--gp-text);
-    border:1px solid var(--gp-border);
-  }
-
-  /* Bubble */
-  .gp-bubble{
-    max-width: min(72%, 600px);
-    line-height:1.65;
-    letter-spacing:.012em;
-    word-break:break-word;
-    font-size:15px;
-  }
-  .gp-bubble.user{
-    padding:11px 15px;
-    border-radius:18px 18px 6px 18px;
-    background:var(--gp-user-bg);
-    border:1px solid var(--gp-border);
-    color:var(--gp-text);
-    font-size:14.5px;
-  }
-  .gp-bubble.assistant{
-    padding:0;
-    color:var(--gp-text);
-    font-size:15px;
-  }
-
-  /* Markdown-rendered assistant body */
-  .gp-ai-body{ position:relative; padding-bottom:28px; }
-  .gp-ai-body p{ margin:0 0 10px; }
-  .gp-ai-body p:last-of-type{ margin-bottom:0; }
-  .gp-ai-body strong{ font-weight:700; }
-  .gp-ai-body em{ font-style:italic; }
-  .gp-ai-body ul,.gp-ai-body ol{
-    margin:8px 0 12px;
-    padding-left:22px;
-    display:flex; flex-direction:column; gap:4px;
-  }
-  .gp-ai-body li{ line-height:1.6; }
-  .gp-ai-body h3,.gp-ai-body h4{
-    font-weight:700; margin:16px 0 6px;
-    letter-spacing:-.01em; color:var(--gp-text);
-  }
-  .gp-ai-body h3{ font-size:16px; }
-  .gp-ai-body h4{ font-size:14.5px; }
-  .gp-ai-body code{
-    font-family:var(--gp-mono);
-    font-size:12.5px;
-    padding:2px 6px;
-    border-radius:5px;
-    background:rgba(77,163,255,0.10);
-    border:1px solid rgba(77,163,255,0.24);
-  }
-  .gp-ai-body pre{
-    margin:12px 0;
-    padding:12px 14px;
-    border-radius:10px;
-    background:rgba(77,163,255,0.08);
-    border:1px solid var(--gp-border);
-    overflow-x:auto;
-    font-family:var(--gp-mono);
-    font-size:12.5px; line-height:1.55;
-    white-space:pre-wrap; word-break:break-word;
-  }
-  .gp-ai-body pre code{ background:none; border:none; padding:0; font-size:inherit; }
-  .gp-ai-body hr{ border:none; border-top:1px solid var(--gp-border); margin:14px 0; }
-
-  /* Card list for student targets */
-  .gp-target-list{ margin:12px 0 0; display:flex; flex-direction:column; gap:8px; }
-  .gp-target-card{
-    padding:12px 14px;
-    border:1px solid var(--gp-border);
-    border-radius:10px;
-    background:var(--gp-surface);
-    box-shadow:0 8px 18px rgba(11,95,255,.10);
-    animation:gp-msg-in .25s ease-out both;
-  }
-  .gp-target-card-name{ font-size:14px; font-weight:700; color:var(--gp-text); margin-bottom:3px; }
-  .gp-target-card-meta{ font-size:12.5px; color:var(--gp-muted); margin-bottom:8px; }
-  .gp-target-card-msg{ font-size:14px; line-height:1.6; color:var(--gp-text); white-space:pre-wrap; margin-bottom:6px; }
-  .gp-target-card-actions{ display:flex; gap:7px; flex-wrap:wrap; }
-  .gp-target-btn{
-    font-family:var(--gp-font);
-    padding:5px 10px;
-    border-radius:8px;
-    border:1px solid var(--gp-border);
-    background:var(--gp-bg);
-    color:var(--gp-text);
-    font-size:12px; font-weight:600;
-    cursor:pointer;
-    transition:background .13s, border-color .13s;
-  }
-  .gp-target-btn:hover{ background:var(--gp-hover); border-color:rgba(0,0,0,0.14); }
-  .gp-target-btn.zalo{ color:#0068ff; border-color:rgba(0,104,255,.28); }
-  .gp-target-btn.zalo:hover{ background:rgba(77,163,255,.12); }
-
-  /* Feedback toolbar */
-  .gp-msg-tools{
-    position:absolute; right:0; bottom:0;
-    display:flex; align-items:center; gap:1px;
-    opacity:0;
-    transition:opacity .15s;
-  }
-  .gp-ai-body:hover .gp-msg-tools{ opacity:1; }
-  .gp-tool-btn{
-    width:27px; height:26px;
-    border:none; background:transparent;
-    border-radius:7px;
-    color:var(--gp-muted);
-    font-size:13px;
-    cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-    transition:background .13s, color .13s;
-    font-family:var(--gp-font);
-  }
-  .gp-tool-btn:hover:not(:disabled){
-    background:var(--gp-hover);
-    color:var(--gp-text);
-  }
-  .gp-tool-btn:disabled{ opacity:.28; cursor:default; }
-  .gp-tool-btn svg{ width:14px; height:14px; }
-
-  /* Thinking / streaming indicator */
-  .gp-thinking{
-    display:flex; align-items:center; gap:12px;
-    padding:10px 0 4px;
-    animation:gp-msg-in .22s ease-out both;
-  }
-  .gp-thinking-text{
-    font-size:14px; color:var(--gp-muted);
-    font-weight:500;
-  }
-  .gp-thinking-dots{
-    display:inline-flex; gap:5px; align-items:center;
-  }
-  .gp-thinking-dots span{
-    width:5px; height:5px; border-radius:999px;
-    background:#4DA3FF;
-    opacity:.4;
-    animation:gp-dot-pulse 1s ease-in-out infinite;
-  }
-  .gp-thinking-dots span:nth-child(2){ animation-delay:.18s; }
-  .gp-thinking-dots span:nth-child(3){ animation-delay:.36s; }
-
-  /* KPI chips row */
-  .gp-kpi-row{
-    display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;
-  }
-  .gp-kpi-chip{
-    padding:5px 11px;
-    border:1px solid var(--gp-border);
-    border-radius:999px;
-    font-size:12.5px; font-weight:700;
-    color:var(--gp-text);
-    background:var(--gp-surface);
-    white-space:nowrap;
-  }
-
-  /* --- Input footer ------------------------------------------- */
-  .gp-footer{
-    flex-shrink:0;
-    padding:10px 14px 12px;
-    border-top:1px solid rgba(77,163,255,.28);
-    background:linear-gradient(180deg, rgba(248,252,255,.96), rgba(236,245,255,.94));
-  }
-  .gp-quick-row{
-    display:none;
-  }
-  .gp-quick-btn{
-    padding:7px 12px;
-    border-radius:20px;
-    border:1px solid var(--gp-border);
-    background:var(--gp-surface);
-    color:var(--gp-text);
-    font-family:var(--gp-font);
-    font-size:12.5px; font-weight:600;
-    cursor:pointer;
-    white-space:nowrap;
-    transition:border-color .14s, background .14s, box-shadow .14s, transform .14s;
-    display:flex; align-items:center; gap:5px;
-  }
-  .gp-quick-btn:hover{
-    border-color:rgba(77,163,255,.5);
-    background:rgba(77,163,255,.10);
-    box-shadow:0 6px 14px rgba(11,95,255,.10);
-    transform:translateY(-1px);
-  }
-
-  /* Input row */
-  .gp-input-row{
-    display:flex; align-items:flex-end; gap:10px;
-    background:linear-gradient(180deg, rgba(255,255,255,.98), rgba(247,251,255,.96));
-    border:1px solid rgba(77,163,255,.35);
-    border-radius:18px;
-    padding:10px 10px 10px 12px;
-    transition:border-color .18s, box-shadow .18s;
-    box-shadow:0 8px 20px rgba(11,95,255,.09);
-  }
-  .gp-input-row:focus-within{
-    border-color:rgba(77,163,255,.65);
-    box-shadow:0 0 0 3px rgba(77,163,255,.16), 0 10px 24px rgba(11,95,255,.14);
-  }
-  .gp-textarea{
-    flex:1; min-width:0;
-    min-height:22px; max-height:160px;
-    resize:none; border:none; outline:none;
-    background:transparent;
-    color:var(--gp-text);
-    font-family:var(--gp-font);
-    font-size:14.5px; line-height:1.55;
-    letter-spacing:.013em;
-    padding:0;
-  }
-  .gp-textarea::placeholder{ color:var(--gp-muted2); }
-
-  .gp-send-btn{
-    flex-shrink:0;
-    width:38px; height:38px;
-    border:none;
-    border-radius:12px;
-    background:linear-gradient(145deg, #0B5FFF 0%, #4DA3FF 100%);
-    color:#fff;
-    cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-    transition:background .15s, transform .15s, opacity .15s;
-    box-shadow:0 8px 18px rgba(11,95,255,.25);
-  }
-  .gp-send-btn:hover:not(:disabled){ background:#0A2A66; transform:translateY(-1px) scale(1.03); }
-  .gp-send-btn:active:not(:disabled){ transform:scale(.96); }
-  .gp-send-btn:disabled{ opacity:.38; cursor:not-allowed; transform:none; }
-  .gp-send-btn svg{ width:16px; height:16px; }
-
-  .gp-footer-hint{
-    text-align:center;
-    font-size:11.5px;
-    color:var(--gp-muted2);
-    margin-top:7px;
-    letter-spacing:.01em;
-  }
-
-  /* --- Animations --------------------------------------------- */
-  @keyframes gp-msg-in{
-    from{ opacity:0; transform:translateY(7px); }
-    to{   opacity:1; transform:translateY(0);   }
-  }
-  @keyframes gp-fade-up{
-    from{ opacity:0; transform:translateY(14px); }
-    to{   opacity:1; transform:translateY(0);    }
-  }
-  @keyframes gp-dot-pulse{
-    0%,80%,100%{ opacity:.3; transform:translateY(0);   }
-    40%{         opacity:1;   transform:translateY(-3px);}
-  }
-
-  /* --- Responsive --------------------------------------------- */
-  @media (max-width:680px){
-    .gp-sidebar{ width:0; border-right:none; position:absolute; z-index:10; height:100%; }
-    .gp-sidebar.mobile-open{ width:248px; border-right:1px solid var(--gp-border); box-shadow:4px 0 20px rgba(0,0,0,.12); }
-    .gp-suggestion-grid{ grid-template-columns:1fr; }
-    .gp-bubble{ max-width:88%; }
-    .gp-messages-inner{ padding:16px 12px 24px; }
-  }
-  </style>
-
-  <div id="legacy-ai-admin-shell" style="display:none;position:relative" aria-hidden="true">
-    <div class="gp-shell" id="gp-shell">
-
-      <!-- -- Sidebar ------------------------------------------ -->
-      <aside class="gp-sidebar" id="gp-sidebar">
-        <div class="gp-sidebar-top">
-          <div class="gp-brand">
-            <div class="gp-brand-icon"><img src="./assets/ai/icon-robot.png" onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='./assets/ai/icon-robot.jpg';return;}this.onerror=null;this.src='./assets/ai/icon-robot.svg';" alt="" class="mvk-ai-brand-robot" width="24" height="24"/></div>
-            <span>MV Klass AI</span>
-          </div>
-          <button class="gp-icon-btn" title="Thu gọn sidebar" onclick="gpToggleSidebar()">
-            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/></svg>
-          </button>
-        </div>
-
-        <button class="gp-new-btn" onclick="gpNewConversation()">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <path d="M10 4v12M4 10h12"/>
-          </svg>
-          Cuộc trò chuyện mới
-        </button>
-
-        <div class="gp-conv-scroll" id="gp-conv-list">
-          <!-- Rendered by JS -->
-        </div>
-      </aside>
-
-      <!-- -- Main --------------------------------------------- -->
-      <div class="gp-main">
-
-        <!-- Top bar -->
-        <div class="gp-topbar">
-          <div class="gp-topbar-left">
-            <!-- Toggle sidebar on desktop, open on mobile -->
-            <button class="gp-icon-btn" title="Sidebar" onclick="gpToggleSidebar()">
-              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/></svg>
-            </button>
-            <span class="gp-topbar-title" id="gp-conv-title">Cuộc trò chuyện mới</span>
-          </div>
-          <div class="gp-topbar-right">
-            <span class="gp-model-badge" title="Được hỗ trợ bởi AI của hệ thống">MV Klass AI</span>
-            <button class="gp-icon-btn" title="Xoá lịch sử cuộc trò chuyện này" onclick="gpClearCurrentConv()">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 3h2M4.5 6h11l-1 10a1 1 0 01-1 1H6.5a1 1 0 01-1-1L4.5 6zM7 9v5M10 9v5M13 9v5"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Messages area -->
-        <div class="gp-messages-wrap" id="gp-messages-wrap">
-          <div class="gp-messages-inner" id="gp-messages-inner">
-            <!-- Welcome screen — shown when no messages -->
-            <div class="gp-welcome" id="gp-welcome">
-              <div class="gp-welcome-icon"><img src="./assets/ai/icon-tile.jpg" onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='./assets/ai/icon-tile.jpg';return;}this.onerror=null;this.src='./assets/ai/icon-tile.svg';" alt="" class="mvk-ai-welcome-tile" width="60" height="60"/></div>
-              <div class="gp-welcome-title">Xin chào! Tôi có thể giúp gì?</div>
-              <div class="gp-welcome-sub">MV Klass AI hiểu dữ liệu lớp học của bạn — học viên, điểm danh, học phí, lịch dạy. Hãy hỏi bất cứ điều gì.</div>
-              <div class="gp-suggestion-grid" id="gp-suggestion-grid">
-                <button class="gp-suggestion" onclick="gpSendQuick('Tổng quan hôm nay — điểm danh, học phí, lịch dạy')">
-                  <div class="gp-suggestion-icon">AI</div>
-                  <div class="gp-suggestion-text">Tổng quan hôm nay</div>
-                  <div class="gp-suggestion-hint">Điểm danh, học phí, lịch dạy</div>
-                </button>
-                <button class="gp-suggestion" onclick="gpSendQuick('Danh sách học viên chưa đóng học phí tháng này')">
-                  <div class="gp-suggestion-icon">HP</div>
-                  <div class="gp-suggestion-text">Ai chưa đóng học phí?</div>
-                  <div class="gp-suggestion-hint">Xem nợ học phí theo lớp</div>
-                </button>
-                <button class="gp-suggestion" onclick="gpSendQuick('Học viên nào vắng nhiều nhất trong 30 ngày qua?')">
-                  <div class="gp-suggestion-icon">DD</div>
-                  <div class="gp-suggestion-text">Ai vắng nhiều nhất?</div>
-                  <div class="gp-suggestion-hint">30 ngày gần nhất</div>
-                </button>
-                <button class="gp-suggestion" onclick="gpSendQuick('Ai vắng hôm nay? Liệt kê theo lớp')">
-                  <div class="gp-suggestion-icon">LD</div>
-                  <div class="gp-suggestion-text">Vắng hôm nay</div>
-                  <div class="gp-suggestion-hint">Danh sách theo từng lớp</div>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Footer: quick prompts + input -->
-        <div class="gp-footer">
-          <div class="gp-quick-row" id="gp-quick-row">
-            <button class="gp-quick-btn" onclick="gpSendQuick('Tổng quan hôm nay')">Tổng quan</button>
-            <button class="gp-quick-btn" onclick="gpSendQuick('Ai chưa đóng học phí?')">Nợ phí</button>
-            <button class="gp-quick-btn" onclick="gpSendQuick('Ai vắng nhiều trong tháng?')">Vắng nhiều</button>
-            <button class="gp-quick-btn" onclick="gpSendQuick('Vắng hôm nay')">Hôm nay</button>
-            <button class="gp-quick-btn" onclick="gpSendQuick('Thống kê điểm danh tuần này theo từng lớp')">Thống kê</button>
-          </div>
-
-          <div class="gp-input-row" id="gp-input-row">
-            <textarea
-              id="gp-textarea"
-              class="gp-textarea"
-              rows="1"
-              placeholder="Hỏi trợ lý… (Enter gửi, Shift+Enter xuống dòng)"
-              onkeydown="gpTextareaKeydown(event)"
-              oninput="gpAutosizeTextarea(this)"
-            ></textarea>
-            <button id="gp-send-btn" class="gp-send-btn" onclick="gpSend()" title="Gửi (Enter)">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 10L3 10M17 10l-5-5M17 10l-5 5"/>
-              </svg>
-            </button>
-          </div>
-          <div class="gp-footer-hint">MV Klass AI có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.</div>
-        </div>
-
-      </div><!-- /gp-main -->
-    </div><!-- /gp-shell -->
-    <!-- Cầu nối DOM cho pipeline ai-admin-input / appendAiChatHistory (ẩn, không hiển thị) -->
-    <div class="ai-chat-legacy-bridge" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;" aria-hidden="true">
-      <textarea id="ai-admin-input" class="ai-admin-textarea" rows="1" tabindex="-1"></textarea>
-      <button type="button" id="ai-admin-send-btn" tabindex="-1"></button>
-    </div>
-  </div><!-- /legacy-ai-admin-shell -->
 
   <div id="tab-consult" style="display:none">
     <div class="card rev-card">
@@ -17951,787 +17179,6 @@ async function savePaymentConfigFromForm() {
   if (ok) await loadPaymentConfigFromSupabase();
 }
 
-function resolveAiChatApiUrl() {
-  return '';
-}
-const AI_CHAT_CONFIG = {
-  apiUrl: resolveAiChatApiUrl()
-};
-const AI_CHAT_TAB_STORAGE_KEY = 'AI_CHAT_TABS_V1';
-/** Gi?i h?n tin nh?n luu hi?n th? — gi? DOM nh? */
-const AI_CHAT_MAX_MESSAGES = 72;
-let aiChatSending = false;
-let aiChatFeedbackSending = false;
-let aiChatTabs = [];
-let aiChatActiveTabId = '';
-function clearAiChatCacheOnReload() {
-  try {
-    const navEntries =
-      typeof performance !== 'undefined' && typeof performance.getEntriesByType === 'function'
-        ? performance.getEntriesByType('navigation')
-        : [];
-    const navType =
-      Array.isArray(navEntries) && navEntries[0] && navEntries[0].type
-        ? String(navEntries[0].type)
-        : '';
-    if (navType === 'reload') {
-      sessionStorage.removeItem(AI_CHAT_TAB_STORAGE_KEY);
-    }
-  } catch (e) {}
-}
-clearAiChatCacheOnReload();
-function getAiChatAuthHeaders() {
-  const token = currentSession && currentSession.access_token ? String(currentSession.access_token) : '';
-  return token
-    ? {
-        'Content-Type': 'application/json',
-        Authorization: 'Bearer ' + token
-      }
-    : { 'Content-Type': 'application/json' };
-}
-function getAiChatFeedbackUrl() {
-  const base = String((AI_CHAT_CONFIG && AI_CHAT_CONFIG.apiUrl) || '').trim();
-  if (!base) return '';
-  if (/\/ai-chat\/?$/i.test(base)) return base.replace(/\/ai-chat\/?$/i, '/ai-chat-feedback');
-  return base.replace(/\/$/, '') + '/ai-chat-feedback';
-}
-function applyAiAdaptiveProfile(profile) {
-  if (!profile || typeof profile !== 'object') return;
-  const style = String(profile.preferred_style || profile.preferredStyle || 'balanced').toLowerCase();
-  window.__aiAdaptiveProfile = {
-    preferred_style: style === 'brief' || style === 'detailed' || style === 'balanced' ? style : 'balanced',
-    positive: Number(profile.positive || 0),
-    negative: Number(profile.negative || 0),
-    clarity_need: Number(profile.clarity_need != null ? profile.clarity_need : profile.clarityNeed || 0),
-    detail_need: Number(profile.detail_need != null ? profile.detail_need : profile.detailNeed || 0)
-  };
-}
-function getAiPreferredStyleForFeedback() {
-  const ap = window.__aiAdaptiveProfile;
-  const s = ap && ap.preferred_style ? String(ap.preferred_style).toLowerCase() : 'balanced';
-  return s === 'brief' || s === 'detailed' || s === 'balanced' ? s : 'balanced';
-}
-function setAiMessageFeedbackBusy(messageId, isBusy) {
-  const mid = String(messageId || '').trim();
-  if (!mid || !/^[a-zA-Z0-9_]+$/.test(mid)) return;
-  const row = document.querySelector(
-    '.ai-msg-feedback[data-ai-msg-id="' + mid.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"]'
-  );
-  if (!row) return;
-  row.querySelectorAll('.ai-msg-feedback-btn').forEach(b => {
-    b.disabled = !!isBusy;
-  });
-}
-async function sendAiChatFeedback(vote, messageId) {
-  const mid = String(messageId || '').trim();
-  if (!mid) {
-    showAppToast('Không xác d?nh du?c tin nh?n d? ph?n h?i.');
-    return;
-  }
-  if (aiChatFeedbackSending) return;
-  const endpoint = getAiChatFeedbackUrl();
-  if (!endpoint) {
-    showAppToast('Chua c?u hình du?c endpoint feedback cho tr? lý.');
-    return;
-  }
-  const payload = {
-    vote: String(vote || 'up'),
-    preferred_style: getAiPreferredStyleForFeedback(),
-    note: '',
-    message_id: mid,
-    tab_id: String(aiChatActiveTabId || 'default'),
-    user_id: String((currentSession && currentSession.user && currentSession.user.id) || 'admin')
-  };
-  try {
-    aiChatFeedbackSending = true;
-    setAiMessageFeedbackBusy(mid, true);
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: getAiChatAuthHeaders(),
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    if (data && data.adaptive_profile) applyAiAdaptiveProfile(data.adaptive_profile);
-    showAppToast(vote === 'down' ? 'Đã ghi nhận góp ý.' : 'Đã ghi nhận phản hồi.');
-  } catch (e) {
-    showAppToast('Không g?i du?c feedback: ' + (e && e.message ? String(e.message) : 'Không rõ l?i'));
-  } finally {
-    aiChatFeedbackSending = false;
-    setAiMessageFeedbackBusy(mid, false);
-  }
-}
-function escapeAiBubbleParagraphs(raw) {
-  const s = String(raw || '');
-  const chunks = s.trim().length ? s.trim().split(/\n\n+/) : [];
-  if (!chunks.length) {
-    return `<div class="ai-msg-body"><span class="ai-msg-gap">${escapeHtml(s)}</span></div>`;
-  }
-  const spans = chunks
-    .map(c => c.trim())
-    .filter(Boolean)
-    .map(c => `<span class="ai-msg-gap">${escapeHtml(c).replace(/\n/g, '<br>')}</span>`)
-    .join('');
-  return `<div class="ai-msg-body">${spans}</div>`;
-}
-function scrollAiChatPane(el) {
-  if (!el) return;
-  requestAnimationFrame(() => {
-    try {
-      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
-    } catch (e2) {
-      el.scrollTop = el.scrollHeight;
-    }
-  });
-}
-function scrollAiAdminToBottom() {
-  scrollAiChatPane(document.getElementById('ai-admin-body'));
-}
-function scrollAiWidgetBodyToBottom() {
-  scrollAiChatPane(document.getElementById('ai-chat-body'));
-}
-function autosizeAiTextarea(el) {
-  if (!el || el.tagName !== 'TEXTAREA') return;
-  el.style.height = 'auto';
-  const max = el.classList.contains('ai-admin-textarea') ? 160 : 120;
-  el.style.height = Math.min(el.scrollHeight, max) + 'px';
-}
-function onAiAdminChatKeydown(e) {
-  if (e.key !== 'Enter') return;
-  if (e.shiftKey) return;
-  e.preventDefault();
-  sendAiChatFromAdminInput();
-}
-function onAiChatWidgetKeydown(e) {
-  if (e.key !== 'Enter') return;
-  if (e.shiftKey) return;
-  e.preventDefault();
-  sendAiChatFromInput();
-}
-function makeAiTabId() {
-  return 'tab_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
-}
-function makeAiMessageId() {
-  return 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
-}
-function ensureAssistantMessageIds(tab) {
-  if (!tab || !Array.isArray(tab.messages)) return;
-  let changed = false;
-  tab.messages.forEach(m => {
-    if (m && m.role === 'assistant' && !String(m.id || '').trim()) {
-      m.id = makeAiMessageId();
-      changed = true;
-    }
-  });
-  if (changed) persistAiChatTabs();
-}
-function persistAiChatTabs() {
-  try {
-    sessionStorage.setItem(
-      AI_CHAT_TAB_STORAGE_KEY,
-      JSON.stringify({ activeTabId: aiChatActiveTabId, tabs: aiChatTabs })
-    );
-  } catch (e) {}
-}
-function ensureAiChatTabs() {
-  if (aiChatTabs.length) return;
-  try {
-    const raw = sessionStorage.getItem(AI_CHAT_TAB_STORAGE_KEY);
-    if (raw) {
-      const obj = JSON.parse(raw);
-      if (obj && Array.isArray(obj.tabs) && obj.tabs.length) {
-        aiChatTabs = obj.tabs
-          .map(t => ({
-            id: String(t.id || makeAiTabId()),
-            title: String(t.title || 'Chat'),
-            messages: (Array.isArray(t.messages) ? t.messages : []).slice(-AI_CHAT_MAX_MESSAGES)
-          }))
-          .slice(0, 20);
-        aiChatActiveTabId = String(obj.activeTabId || aiChatTabs[0].id || '');
-      }
-    }
-  } catch (e2) {}
-  if (!aiChatTabs.length) {
-    aiChatTabs = [{ id: makeAiTabId(), title: 'Chat 1', messages: [] }];
-    aiChatActiveTabId = aiChatTabs[0].id;
-    persistAiChatTabs();
-  }
-}
-function getActiveAiChatTab() {
-  ensureAiChatTabs();
-  let t = aiChatTabs.find(x => x.id === aiChatActiveTabId);
-  if (!t) {
-    t = aiChatTabs[0] || null;
-    aiChatActiveTabId = t ? t.id : '';
-  }
-  return t;
-}
-function renderAiAdminTabs() {
-  ensureAiChatTabs();
-  const wrap = document.getElementById('ai-admin-tabs');
-  if (!wrap) return;
-  wrap.innerHTML = aiChatTabs
-    .map(t => {
-      const active = t.id === aiChatActiveTabId ? ' active' : '';
-      const title = escapeHtml(t.title || 'Chat');
-      const id = escapeHtml(t.id);
-      return `<div class="ai-admin-tab${active}" role="button" tabindex="0" onclick="switchAiChatTab('${id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchAiChatTab('${id}')}">
-        <span>${title}</span>
-        <button type="button" class="ai-admin-tab-x" onclick="event.stopPropagation();deleteAiChatTab('${id}')">×</button>
-      </div>`;
-    })
-    .join('');
-}
-function renderAiAdminConversation() {
-  ensureAiChatTabs();
-  const body = document.getElementById('ai-admin-body');
-  if (!body) return;
-  const tab = getActiveAiChatTab();
-  ensureAssistantMessageIds(tab);
-  const msgs = tab && Array.isArray(tab.messages) ? tab.messages : [];
-  const thinking = !!window.__aiAdminThinking;
-  if (!msgs.length && !thinking) {
-    body.innerHTML =
-      '<div class="ai-admin-col"><div class="ai-chat-empty ai-admin-welcome">Nh?p câu h?i ho?c dùng g?i ý nhanh bên du?i d? b?t d?u.</div></div>';
-    return;
-  }
-  const rows = msgs
-    .map(m => {
-      const role = m && m.role === 'user' ? 'user' : 'assistant';
-      const tg = role === 'assistant' && Array.isArray(m.targets) && m.targets.length ? m.targets : null;
-      let inner;
-      if (tg) {
-        const head = stripFlattenedAiListFromText(String((m && m.text) || ''));
-        inner = `${escapeAiBubbleParagraphs(head)}${aiAdminTargetsListHtml(tg)}`;
-      } else {
-        inner = escapeAiBubbleParagraphs(String((m && m.text) || ''));
-      }
-      const rawMid = role === 'assistant' ? String((m && m.id) || '').trim() : '';
-      const msgIdAttr = /^[a-zA-Z0-9_]+$/.test(rawMid) ? rawMid : '';
-      const feedbackBar =
-        role === 'assistant' && msgIdAttr
-          ? `<div class="ai-msg-feedback" data-ai-msg-id="${escapeHtml(msgIdAttr)}" aria-label="Ph?n h?i nhanh">
-              <button type="button" class="ai-msg-feedback-btn" title="Hài lòng" aria-label="Hài lòng" onclick="sendAiChatFeedback('up','${msgIdAttr}')">Hài lòng</button>
-              <button type="button" class="ai-msg-feedback-btn" title="Chưa ổn" aria-label="Chưa ổn" onclick="sendAiChatFeedback('down','${msgIdAttr}')">Chưa ổn</button>
-            </div>`
-          : '';
-      return `<div class="ai-msg-row ${role}"><div class="ai-msg-bubble ${role}">${inner}${feedbackBar}</div></div>`;
-    })
-    .join('');
-  const thinkRow = thinking
-    ? `<div class="ai-msg-row assistant thinking"><div class="ai-thinking-bubble" role="status" aria-live="polite"><span class="ai-thinking-label">Trợ lý đang suy nghĩ</span><span class="ai-thinking-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="ai-thinking-shimmer"></span></div></div>`
-    : '';
-  body.innerHTML = `<div class="ai-admin-col">${rows}${thinkRow}</div>`;
-  scrollAiAdminToBottom();
-}
-function createAiChatTab() {
-  ensureAiChatTabs();
-  const n = aiChatTabs.length + 1;
-  const t = { id: makeAiTabId(), title: 'Chat ' + n, messages: [] };
-  aiChatTabs.push(t);
-  aiChatActiveTabId = t.id;
-  persistAiChatTabs();
-  renderAiAdminTabs();
-  renderAiAdminConversation();
-}
-function switchAiChatTab(id) {
-  ensureAiChatTabs();
-  aiChatActiveTabId = String(id || '');
-  persistAiChatTabs();
-  renderAiAdminTabs();
-  renderAiAdminConversation();
-}
-function deleteAiChatTab(id) {
-  ensureAiChatTabs();
-  if (aiChatTabs.length <= 1) {
-    showAppToast('C?n gi? ít nh?t 1 tab chat.');
-    return;
-  }
-  aiChatTabs = aiChatTabs.filter(t => t.id !== String(id || ''));
-  if (!aiChatTabs.find(t => t.id === aiChatActiveTabId)) {
-    aiChatActiveTabId = aiChatTabs[0] ? aiChatTabs[0].id : '';
-  }
-  persistAiChatTabs();
-  renderAiAdminTabs();
-  renderAiAdminConversation();
-}
-function appendAiChatHistory(role, text, extras) {
-  const tab = getActiveAiChatTab();
-  if (!tab) return;
-  const clean = String(text || '').trim();
-  if (!clean) return;
-  if (!Array.isArray(tab.messages)) tab.messages = [];
-  const entry = { role: role === 'user' ? 'user' : 'assistant', text: clean };
-  if (
-    entry.role === 'assistant' &&
-    extras &&
-    Array.isArray(extras.targets) &&
-    extras.targets.length
-  ) {
-    entry.targets = extras.targets.slice(0, 80);
-  }
-  if (entry.role === 'assistant') entry.id = makeAiMessageId();
-  tab.messages.push(entry);
-  if (tab.messages.length > AI_CHAT_MAX_MESSAGES) tab.messages = tab.messages.slice(-AI_CHAT_MAX_MESSAGES);
-  persistAiChatTabs();
-  renderAiAdminConversation();
-}
-function buildAiHistoryPromptForCurrentTab(nextUserMessage) {
-  // History is already persisted server-side by tab_id.
-  // Only send the fresh user utterance to avoid prompt bloat/noise.
-  return String(nextUserMessage || '');
-}
-function setAiChatSendingUi(isSending) {
-  const sendBtn = document.getElementById('ai-chat-send-btn');
-  const input = document.getElementById('ai-chat-input');
-  const adminSendBtn = document.getElementById('ai-admin-send-btn');
-  const adminInput = document.getElementById('ai-admin-input');
-  if (sendBtn) {
-    sendBtn.disabled = !!isSending;
-    sendBtn.textContent = isSending ? 'Ðang g?i...' : 'G?i';
-  }
-  if (input) input.disabled = !!isSending;
-  if (adminSendBtn) {
-    adminSendBtn.disabled = !!isSending;
-    adminSendBtn.textContent = isSending ? 'Ðang g?i...' : 'G?i';
-  }
-  if (adminInput) adminInput.disabled = !!isSending;
-  const gpSendBtn = document.getElementById('gp-send-btn');
-  if (gpSendBtn) gpSendBtn.disabled = !!isSending;
-}
-function getAiChatContextData() {
-  const studentsCtx =
-    (typeof studentsCache !== 'undefined' ? studentsCache : undefined) ||
-    (typeof window !== 'undefined' ? window.studentsCache : undefined) ||
-    (typeof students !== 'undefined' && Array.isArray(students) ? students : []) ||
-    [];
-  const attendanceRaw =
-    (typeof attendanceCache !== 'undefined' ? attendanceCache : undefined) ||
-    (typeof window !== 'undefined' ? window.attendanceCache : undefined) ||
-    [];
-  const attendanceCtx = Array.isArray(attendanceRaw)
-    ? attendanceRaw
-    : typeof attendance !== 'undefined' && attendance && typeof attendance === 'object'
-      ? Object.keys(attendance).map(sid => ({
-          student_id: sid,
-          status: attendance[sid],
-          date: typeof selectedDate !== 'undefined' ? selectedDate : '',
-          class_name: typeof activeClass !== 'undefined' ? activeClass : ''
-        }))
-      : [];
-  const paymentCtx =
-    (typeof paymentHistoryCache !== 'undefined' ? paymentHistoryCache : undefined) ||
-    (typeof paymentsCache !== 'undefined' ? paymentsCache : undefined) ||
-    (typeof window !== 'undefined' ? window.paymentHistoryCache : undefined) ||
-    (typeof window !== 'undefined' ? window.paymentsCache : undefined) ||
-    [];
-  const tuitionRows =
-    (typeof tuitionRowsCache !== 'undefined' ? tuitionRowsCache : undefined) ||
-    (typeof window !== 'undefined' ? window.tuitionRowsCache : undefined) ||
-    [];
-  const tuitionSlice = Array.isArray(tuitionRows) ? tuitionRows.slice(0, 400) : [];
-  return {
-    students: studentsCtx || [],
-    attendance: attendanceCtx || [],
-    payment: Array.isArray(paymentCtx) ? paymentCtx : [],
-    tuition_rows: tuitionSlice
-  };
-}
-function escapeAiHtml(s) {
-  return escapeHtml(String(s == null ? '' : s));
-}
-function normalizeAiPhone(raw) {
-  const p = String(raw == null ? '' : raw).trim();
-  if (!p) return '';
-  if (/chua\s*co|khong\s*co|n\/a|unknown/i.test(p)) return '';
-  return p;
-}
-function stripJsonCodeFence(raw) {
-  const s = String(raw == null ? '' : raw).trim();
-  if (!s) return '';
-  const m = s.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
-  return m ? String(m[1] || '').trim() : s;
-}
-function tryParseJsonLoose(raw) {
-  const s = String(raw == null ? '' : raw).trim();
-  if (!s) return null;
-  const cleaned = stripJsonCodeFence(s);
-  try {
-    return JSON.parse(cleaned);
-  } catch (e) {}
-  const firstObj = cleaned.indexOf('{');
-  if (firstObj >= 0) {
-    const block = tryExtractBracketBlock(cleaned, firstObj, '{', '}');
-    const sub = block || cleaned.slice(firstObj, cleaned.lastIndexOf('}') + 1);
-    try {
-      return JSON.parse(sub);
-    } catch (e2) {}
-  }
-  const firstArr = cleaned.indexOf('[');
-  const lastArr = cleaned.lastIndexOf(']');
-  if (firstArr >= 0 && lastArr > firstArr) {
-    const blockA = tryExtractBracketBlock(cleaned, firstArr, '[', ']');
-    const subA = blockA || cleaned.slice(firstArr, lastArr + 1);
-    try {
-      return JSON.parse(subA);
-    } catch (e3) {}
-  }
-  return null;
-}
-function tryExtractBracketBlock(text, startIdx, openCh, closeCh) {
-  if (startIdx < 0 || startIdx >= text.length) return '';
-  let depth = 0;
-  let inStr = false;
-  let escaped = false;
-  for (let i = startIdx; i < text.length; i++) {
-    const ch = text[i];
-    if (inStr) {
-      if (escaped) escaped = false;
-      else if (ch === '\\') escaped = true;
-      else if (ch === '"') inStr = false;
-      continue;
-    }
-    if (ch === '"') {
-      inStr = true;
-      continue;
-    }
-    if (ch === openCh) depth++;
-    if (ch === closeCh) {
-      depth--;
-      if (depth === 0) return text.slice(startIdx, i + 1);
-    }
-  }
-  return '';
-}
-function salvagePayloadFromRaw(rawText, currentPayload) {
-  let base = currentPayload && typeof currentPayload === 'object' ? currentPayload : { type: 'info', summary: '', targets: [] };
-  const raw = String(rawText == null ? '' : rawText);
-  if (!raw) return base;
-  if (Array.isArray(base.targets) && base.targets.length > 0) return base;
-
-  let cleaned = stripJsonCodeFence(raw);
-  const fenceIn = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
-  if (fenceIn && fenceIn[1] && fenceIn[1].indexOf('{') >= 0) {
-    cleaned = fenceIn[1].trim();
-  }
-
-  function summaryFromNearby(c, pos, fallbackSummary) {
-    let summary = fallbackSummary || '';
-    const slice = pos > 200 ? c.slice(pos - 200, pos + 1200) : c.slice(0, pos + 1200);
-    const sm = slice.match(/"summary"\s*:\s*"((?:\\.|[^"\\])*)"/i);
-    if (sm && sm[1]) {
-      try {
-        summary = JSON.parse('"' + sm[1] + '"');
-      } catch (e) {}
-    }
-    if (!summary.length) {
-      const smObj = slice.match(/"summary"\s*:\s*(\{[\s\S]{0,4000}?\})\s*(?:,\s*"targets"|,\s*"type"|$)/i);
-      if (smObj && smObj[1]) {
-        const innerSummary = tryParseJsonLoose(smObj[1]);
-        if (innerSummary != null && typeof innerSummary.summary === 'string') summary = innerSummary.summary;
-      }
-    }
-    return summary;
-  }
-
-  function pickBestTargetsArray(c, pos) {
-    const arrStart = c.indexOf('[', pos);
-    if (arrStart < 0) return null;
-    const arrBlock = tryExtractBracketBlock(c, arrStart, '[', ']');
-    const arrParsed = arrBlock ? tryParseJsonLoose(arrBlock) : null;
-    return Array.isArray(arrParsed) && arrParsed.length ? arrParsed : null;
-  }
-
-  // Try direct object extraction first
-  const objStart = cleaned.indexOf('{');
-  if (objStart >= 0) {
-    const objBlock = tryExtractBracketBlock(cleaned, objStart, '{', '}');
-    const objParsed = tryParseJsonLoose(objBlock);
-    if (objParsed && typeof objParsed === 'object') {
-      const n = normalizeAiPayload(objParsed);
-      if (Array.isArray(n.targets) && n.targets.length > 0) return n;
-      if (typeof objParsed.summary === 'string' && objParsed.summary) {
-        const inner = tryParseJsonLoose(objParsed.summary);
-        if (inner && typeof inner === 'object') {
-          const n2 = normalizeAiPayload(inner);
-          if (Array.isArray(n2.targets) && n2.targets.length > 0) return n2;
-        }
-      }
-    }
-  }
-
-  // Fallback: m?i v? trí "targets": — l?y m?ng dài nh?t d?c du?c (API dôi khi nhét thêm kh?i JSON)
-  let bestArr = Array.isArray(base.targets) ? base.targets : [];
-  let searchIdx = 0;
-  while (true) {
-    const tKey = cleaned.toLowerCase().indexOf('"targets"', searchIdx);
-    if (tKey < 0) break;
-    const colon = cleaned.indexOf(':', tKey);
-    if (colon < 0) break;
-    const chunk = pickBestTargetsArray(cleaned, colon);
-    if (chunk && chunk.length > bestArr.length) {
-      bestArr = chunk;
-      const sum = summaryFromNearby(cleaned, tKey, base.summary || '');
-      base = {
-        type: base.type || 'info',
-        summary: String(sum || base.summary || ''),
-        targets: bestArr,
-        requires_confirmation: !!base.requires_confirmation
-      };
-    }
-    searchIdx = tKey + 9;
-  }
-  if (bestArr.length) return base;
-
-  const tKey = cleaned.search(/"targets"\s*:/i);
-  if (tKey >= 0) {
-    const arrStart = cleaned.indexOf('[', tKey);
-    if (arrStart >= 0) {
-      const arrBlock = tryExtractBracketBlock(cleaned, arrStart, '[', ']');
-      const arrParsed = tryParseJsonLoose(arrBlock);
-      if (Array.isArray(arrParsed) && arrParsed.length) {
-        let summary = base.summary || '';
-        const sm = cleaned.match(/"summary"\s*:\s*"((?:\\.|[^"\\])*)"/i);
-        if (sm && sm[1]) {
-          try {
-            summary = JSON.parse('"' + sm[1] + '"');
-          } catch (e) {}
-        }
-        return {
-          type: base.type || 'info',
-          summary: String(summary || ''),
-          targets: arrParsed,
-          requires_confirmation: !!base.requires_confirmation
-        };
-      }
-    }
-  }
-  return base;
-}
-function normalizeAiPayload(raw) {
-  function parseMaybeJson(v) {
-    if (v == null) return v;
-    if (typeof v !== 'string') return v;
-    const parsed = tryParseJsonLoose(v);
-    return parsed == null ? v : parsed;
-  }
-  if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
-    // Common wrappers from backend gateways
-    if (raw.result && typeof raw.result === 'object') return normalizeAiPayload(raw.result);
-    if (raw.data && typeof raw.data === 'object') return normalizeAiPayload(raw.data);
-    if (raw.output && typeof raw.output === 'object') return normalizeAiPayload(raw.output);
-
-    const maybeTargets = parseMaybeJson(raw.targets);
-    const maybeSummaryObj = parseMaybeJson(raw.summary);
-    if (maybeSummaryObj && typeof maybeSummaryObj === 'object') {
-      const nested = normalizeAiPayload(maybeSummaryObj);
-      if (Array.isArray(nested.targets) && nested.targets.length) return nested;
-    }
-    if (Array.isArray(maybeTargets) || raw.summary != null) {
-      return {
-        type: raw.type || 'info',
-        summary: raw.summary != null ? String(raw.summary) : '',
-        targets: Array.isArray(maybeTargets) ? maybeTargets : [],
-        requires_confirmation: !!raw.requires_confirmation
-      };
-    }
-    const textCandidate =
-      (typeof raw.response === 'string' && raw.response) ||
-      (typeof raw.reply === 'string' && raw.reply) ||
-      (typeof raw.message === 'string' && raw.message) ||
-      '';
-    if (textCandidate) {
-      const cleaned = stripJsonCodeFence(textCandidate);
-      try {
-        const parsed = JSON.parse(cleaned);
-        if (parsed && typeof parsed === 'object') return parsed;
-      } catch (e) {}
-      return { type: 'info', summary: cleaned, targets: [] };
-    }
-    return { type: 'info', summary: 'Em dã nh?n ph?n h?i nhung chua có d? li?u chi ti?t.', targets: [] };
-  }
-  if (typeof raw === 'string') {
-    const parsed = tryParseJsonLoose(raw);
-    if (parsed && typeof parsed === 'object') return normalizeAiPayload(parsed);
-    return { type: 'info', summary: stripJsonCodeFence(raw), targets: [] };
-  }
-  return { type: 'info', summary: '', targets: [] };
-}
-function tryRecoverPayloadFromSummary(summaryText) {
-  const s = String(summaryText == null ? '' : summaryText).trim();
-  if (!s) return null;
-  return tryParseJsonLoose(s);
-}
-/** Chu?n hóa ph?n h?i AI (chu?i thô HTTP) — dùng chung widget + tab admin d? không m?t targets. */
-function finalizeAiChatPayload(rawText) {
-  const rt = String(rawText == null ? '' : rawText);
-  let payload = normalizeAiPayload(rt.trim().length ? rt.trim() : '{}');
-  payload = salvagePayloadFromRaw(rt, payload);
-  payload = normalizeAiPayload(payload);
-  let targets = payload && Array.isArray(payload.targets) ? payload.targets : [];
-
-  if (!targets.length && payload && typeof payload.summary === 'string') {
-    const recovered = tryRecoverPayloadFromSummary(payload.summary);
-    if (recovered && typeof recovered === 'object') {
-      payload = normalizeAiPayload(recovered);
-      payload = salvagePayloadFromRaw(payload.summary ? String(payload.summary) : rt, payload);
-      targets = payload && Array.isArray(payload.targets) ? payload.targets : [];
-    }
-  }
-  if (!targets.length && payload && payload.response) {
-    payload = normalizeAiPayload(payload.response);
-    payload = salvagePayloadFromRaw(String(payload.response || rt), payload);
-    targets = payload && Array.isArray(payload.targets) ? payload.targets : [];
-  }
-
-  // JSON trong kh?i ```json``` ho?c sau ph?n m? d?u markdown
-  if (!targets.length && rt) {
-    const embedded = rt.match(/```(?:json)?\s*([\s\S]*?)```/i);
-    const blob = embedded && embedded[1] ? embedded[1].trim() : rt;
-    const ji = blob.indexOf('{');
-    if (ji >= 0) {
-      const jb = tryExtractBracketBlock(blob, ji, '{', '}');
-      const pj = jb ? tryParseJsonLoose(jb) : null;
-      if (pj && typeof pj === 'object') {
-        const salv = salvagePayloadFromRaw(blob, normalizeAiPayload(pj));
-        if (Array.isArray(salv.targets) && salv.targets.length) payload = salv;
-      }
-    }
-  }
-
-  return normalizeAiPayload(payload);
-}
-
-/** B? ph?n dòng «1. …» dã du?c thay b?ng <ol> khi có `targets`. */
-function stripFlattenedAiListFromText(txt) {
-  const lines = String(txt || '').split('\n');
-  const cut = lines.findIndex(l => /^\s*\d+\.\s/.test(l));
-  if (cut < 0) return String(txt || '').trim();
-  return lines.slice(0, cut).join('\n').trim();
-}
-
-function aiAdminTargetsListHtml(targets) {
-  if (!Array.isArray(targets) || !targets.length) return '';
-  const cap = targets.slice(0, 80);
-  window.__aiChatTargets = cap;
-  const lis = cap
-    .map((t, idx) => {
-      const name = escapeAiHtml(String((t && (t.name || t.student_name)) || 'Không rõ'));
-      const phone = normalizeAiPhone(t && t.phone);
-      const phoneEsc = escapeAiHtml(phone || 'Chưa có SĐT');
-      const msg = escapeAiHtml(String((t && (t.message || t.content)) || '').trim());
-      const note = String((t && t.note) || '').trim();
-      const noteBlock = note ? `<span class="ai-msg-li-note">${escapeAiHtml(note)}</span>` : '';
-      const msgBlock = msg ? `<div>${msg}</div>` : '';
-      const actions = `<div class="ai-chat-target-actions">
-        <button type="button" class="ai-chat-btn" onclick="copyAiChatMessage(${idx})">Copy tin</button>
-        ${phone ? `<button type="button" class="ai-chat-btn zalo" onclick="openAiChatZalo(${idx})">Copy + mở Zalo</button>` : ''}
-      </div>`;
-      return `<li class="ai-msg-li"><strong>${name}</strong> · ${phoneEsc}${msgBlock}${noteBlock}${actions}</li>`;
-    })
-    .join('');
-  return `<ol class="ai-msg-target-list">${lis}</ol>`;
-}
-
-function humanizeAiSummary(payload, targets) {
-  const s = payload && payload.summary ? String(payload.summary).trim() : '';
-  if (s) {
-    if (/^\s*[\{\[]/.test(s) && /"targets"\s*:/.test(s)) {
-      return 'Em đã phân tích xong dữ liệu và tóm tắt ngắn gọn bên dưới.';
-    }
-    return s;
-  }
-  if (!targets.length) return 'Em chưa thấy trường hợp nào cần xử lý ở yêu cầu này.';
-  return 'Em đã kiểm tra xong. Hiện có ' + targets.length + ' trường hợp cần theo dõi.';
-}
-function buildAssistantHistoryText(payload) {
-  const targets = payload && Array.isArray(payload.targets) ? payload.targets : [];
-  const summary = humanizeAiSummary(payload || {}, targets);
-  if (!targets.length) return summary;
-  const items = targets
-    .map((t, i) => {
-      const name = String((t && (t.name || t.student_name)) || 'Không rõ');
-      const phone = normalizeAiPhone(t && t.phone) || 'Chưa có SĐT';
-      const msg = String((t && (t.message || t.content)) || '').trim();
-      const note = String((t && t.note) || '').trim();
-      return (
-        (i + 1) +
-        '. ' +
-        name +
-        ' (' +
-        phone +
-        ')' +
-        (msg ? ' - ' + msg : '') +
-        (note ? '\n   Ghi chú: ' + note : '')
-      );
-    })
-    .join('\n');
-  return summary + '\n' + items;
-}
-function openAiChatWidget() {
-  if (typeof isAdmin === 'function' && !isAdmin()) return;
-  const panel = document.getElementById('ai-chat-panel');
-  if (!panel) return;
-  panel.classList.add('open');
-  panel.setAttribute('aria-hidden', 'false');
-  renderAiWidgetConversation(false);
-  const inp = document.getElementById('ai-chat-input');
-  if (inp) {
-    inp.focus();
-    autosizeAiTextarea(inp);
-  }
-}
-function closeAiChatWidget() {
-  const panel = document.getElementById('ai-chat-panel');
-  if (!panel) return;
-  panel.classList.remove('open');
-  panel.setAttribute('aria-hidden', 'true');
-}
-function toggleAiChatWidget() {
-  if (typeof isAdmin === 'function' && !isAdmin()) return;
-  const panel = document.getElementById('ai-chat-panel');
-  if (!panel) return;
-  if (panel.classList.contains('open')) closeAiChatWidget();
-  else openAiChatWidget();
-}
-function renderAiChatResult(payload) {
-  payload = normalizeAiPayload(payload);
-  renderAiWidgetConversation(false);
-}
-function renderAiWidgetConversation(showThinking) {
-  const body = document.getElementById('ai-chat-body');
-  if (!body) return;
-  const tab = getActiveAiChatTab();
-  const msgs = tab && Array.isArray(tab.messages) ? tab.messages : [];
-  const rows = msgs
-    .map(m => {
-      const role = m && m.role === 'user' ? 'user' : 'assistant';
-      const rawText = String((m && m.text) || '');
-      const text = role === 'assistant' ? stripFlattenedAiListFromText(rawText) : rawText;
-      return `<div class="ai-msg-row ${role}"><div class="ai-msg-bubble ${role}">${escapeAiBubbleParagraphs(text)}</div></div>`;
-    })
-    .join('');
-  const thinkRow = showThinking
-    ? `<div class="ai-msg-row assistant thinking"><div class="ai-thinking-bubble" role="status" aria-live="polite"><span class="ai-thinking-label">Tr? lý dang suy nghi</span><span class="ai-thinking-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="ai-thinking-shimmer"></span></div></div>`
-    : '';
-  body.innerHTML = `<div class="ai-chat-body-inner ai-widget-col">${rows || '<div class="ai-chat-empty">Nhập câu hỏi để bắt đầu.</div>'}${thinkRow}</div>`;
-  scrollAiWidgetBodyToBottom();
-}
-async function copyAiChatMessage(index) {
-  try {
-    const targets = Array.isArray(window.__aiChatTargets) ? window.__aiChatTargets : [];
-    const item = targets[index];
-    const text = item && (item.message || item.content) ? String(item.message || item.content) : '';
-    if (!text) {
-      showAppToast('Không có nội dung để copy.');
-      return;
-    }
-    await navigator.clipboard.writeText(text);
-    showAppToast('Đã copy nội dung.');
-  } catch (e) {
-    showAppToast('Không copy được nội dung.');
-  }
-}
 function normalizePhoneForZalo(raw) {
   const digits = String(raw || '').replace(/\D/g, '');
   if (!digits) return '';
@@ -18774,636 +17221,6 @@ async function openZaloSmart(phoneRaw, explicitLink, presetMessage) {
     return;
   }
 }
-function openAiChatZalo(index) {
-  const targets = Array.isArray(window.__aiChatTargets) ? window.__aiChatTargets : [];
-  const item = targets[index];
-  const phone = item && (item.phone || item.student_phone) ? String(item.phone || item.student_phone) : '';
-  const link = item && item.zalo_link ? String(item.zalo_link) : '';
-  const msg = item && (item.message || item.content) ? String(item.message || item.content) : '';
-  if (!link && !phone) {
-    showAppToast('Không có link Zalo.');
-    return;
-  }
-  void openZaloSmart(phone, link, msg);
-}
-async function sendAiChatMessage(message, source) {
-  if (typeof isAdmin === 'function' && !isAdmin()) {
-    showAppToast('Chỉ tài khoản quản trị mới dùng được MV Klass AI.');
-    return;
-  }
-  const text = String(message || '').trim();
-  if (!text) return;
-  if (aiChatSending) return;
-  aiChatSending = true;
-  appendAiChatHistory('user', text);
-  setAiChatSendingUi(true);
-  const from = String(source || 'widget');
-  if (from !== 'admin') openAiChatWidget();
-  const body = document.getElementById('ai-chat-body');
-  if (from === 'admin') {
-    window.__aiAdminThinking = true;
-    if (document.getElementById('ai-admin-body')) {
-      renderAiAdminConversation();
-    }
-  } else if (body) {
-    renderAiWidgetConversation(true);
-  }
-  try {
-    const payload = {
-      message: text,
-      user_message: text,
-      tab_id: String(
-        (typeof window.__gpGetActiveAiTabId === 'function' && window.__gpGetActiveAiTabId()) ||
-          aiChatActiveTabId ||
-          'default'
-      ),
-      user_id: String((currentSession && currentSession.user && currentSession.user.id) || 'admin'),
-      user_display_name: getAiChatUserDisplayName(),
-      context: getAiChatContextData()
-    };
-    if (
-      (!Array.isArray(payload.context.students) || payload.context.students.length === 0) &&
-      (!Array.isArray(payload.context.attendance) || payload.context.attendance.length === 0) &&
-      (!Array.isArray(payload.context.payment) || payload.context.payment.length === 0)
-    ) {
-      showAppToast('MV Klass AI chưa có dữ liệu ngữ cảnh. Hãy mở tab Điểm danh / Học phí để tải dữ liệu trước.');
-    }
-    const res = await fetch(AI_CHAT_CONFIG.apiUrl, {
-      method: 'POST',
-      headers: getAiChatAuthHeaders(),
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) {
-      throw new Error('HTTP ' + res.status);
-    }
-    const rawText = await res.text();
-    const rawObj = tryParseJsonLoose(rawText);
-    if (rawObj && rawObj.adaptive_profile) applyAiAdaptiveProfile(rawObj.adaptive_profile);
-    const data = finalizeAiChatPayload(rawText);
-    const normalized = normalizeAiPayload(rawText && String(rawText).trim() ? rawText : '{}');
-    window.__aiChatDebug = {
-      apiUrl: String((AI_CHAT_CONFIG && AI_CHAT_CONFIG.apiUrl) || ''),
-      rawLen: String((rawText || '').length),
-      hasTargetsKey: /"targets"\s*:/i.test(String(rawText || '')) ? 'yes' : 'no',
-      normalizedTargets: Array.isArray(normalized && normalized.targets) ? String(normalized.targets.length) : '0',
-      salvagedTargets: Array.isArray(data && data.targets) ? String(data.targets.length) : '0',
-      finalizedTargets: Array.isArray(data && data.targets) ? String(data.targets.length) : '0',
-      rawPreview: String(rawText || '').slice(0, 400),
-      serverBuild: rawObj && rawObj.server_build ? String(rawObj.server_build) : '',
-      openaiReady: rawObj && typeof rawObj.openai_ready === 'boolean' ? rawObj.openai_ready : null,
-      routeDebug: rawObj && rawObj.route_debug ? rawObj.route_debug : null
-    };
-    window.__aiAdminThinking = false;
-    const listTg = Array.isArray(data && data.targets) && data.targets.length ? data.targets : null;
-    appendAiChatHistory(
-      'assistant',
-      buildAssistantHistoryText(data || {}),
-      listTg ? { targets: listTg } : undefined
-    );
-    if (from !== 'admin') {
-      renderAiChatResult(data || {});
-    }
-  } catch (e) {
-    window.__aiAdminThinking = false;
-    const errMsg = e && e.message ? String(e.message) : 'Không rõ nguyên nhân';
-    const apiUrl = String((AI_CHAT_CONFIG && AI_CHAT_CONFIG.apiUrl) || '');
-    const bodyErr = document.getElementById('ai-chat-body');
-    if (bodyErr && from !== 'admin') {
-      renderAiWidgetConversation(false);
-    }
-    appendAiChatHistory(
-      'assistant',
-      'Hiện em chưa gửi được trợ lý. Endpoint: ' + apiUrl + '. Lỗi: ' + errMsg + '.'
-    );
-    showAppToast('MV Klass AI lỗi: ' + errMsg);
-  } finally {
-    window.__aiAdminThinking = false;
-    aiChatSending = false;
-    setAiChatSendingUi(false);
-  }
-}
-function sendAiChatQuick(text) {
-  if (typeof isAdmin === 'function' && !isAdmin()) return;
-  void sendAiChatMessage(text, 'widget');
-}
-function sendAiChatFromInput() {
-  if (typeof isAdmin === 'function' && !isAdmin()) return;
-  const inp = document.getElementById('ai-chat-input');
-  if (!inp) return;
-  const msg = String(inp.value || '').trim();
-  if (!msg) return;
-  inp.value = '';
-  autosizeAiTextarea(inp);
-  void sendAiChatMessage(msg, 'widget');
-}
-function sendAiChatFromAdminInput() {
-  const inp = document.getElementById('ai-admin-input');
-  if (!inp) return;
-  const msg = String(inp.value || '').trim();
-  if (!msg) return;
-  inp.value = '';
-  autosizeAiTextarea(inp);
-  void sendAiChatMessage(msg, 'admin');
-}
-function sendAiChatQuickAdmin(text) {
-  void sendAiChatMessage(text, 'admin');
-}
-
-
-/* GP MV Klass AI (Claude-style shell) — d?t sau các hàm AI chat */
-  /* ------------------------------------------------------------
-     GP CHAT CONTROLLER — MV Klass AI redesign
-     All functions prefixed "gp" to avoid collision with existing code.
-  ------------------------------------------------------------ */
-  (function(){
-    'use strict';
-
-    const MVK_AI_ICON_TILE = './assets/ai/icon-tile.jpg';
-    const MVK_AI_ICON_TILE_ALT = './assets/ai/icon-tile.jpg';
-    const MVK_AI_ICON_TILE_FALLBACK = './assets/ai/icon-tile.svg';
-    const MVK_AI_ICON_ROBOT = './assets/ai/icon-robot.png';
-    const MVK_AI_ICON_ROBOT_ALT = './assets/ai/icon-robot.jpg';
-    const MVK_AI_ICON_ROBOT_FALLBACK = './assets/ai/icon-robot.svg';
-
-    /* -- State ----------------------------------------------- */
-    const GP_STORE_KEY = 'gp_conversations_v2';
-    const GP_MAX_MSG   = 80;
-    let gpConvs        = [];   // [{id, title, messages:[{role,text,targets?,id?}]}]
-    let gpActiveId     = '';
-    let gpThinking     = false;
-    let gpSidebarOpen  = true;
-
-    /* -- Persist --------------------------------------------- */
-    function gpSave(){
-      try{ localStorage.setItem(GP_STORE_KEY, JSON.stringify({convs:gpConvs, active:gpActiveId})); }catch(e){}
-    }
-    function gpLoad(){
-      try{
-        const raw = localStorage.getItem(GP_STORE_KEY);
-        if(!raw) return;
-        const d = JSON.parse(raw);
-        if(Array.isArray(d.convs)) gpConvs = d.convs;
-        if(d.active) gpActiveId = d.active;
-      }catch(e){}
-    }
-
-    /* -- Helpers --------------------------------------------- */
-    function gpMakeId(){ return 'gp_' + Math.random().toString(36).slice(2,10); }
-    function gpNormalizeText(v){
-      const raw = String(v == null ? '' : v);
-      if (!raw) return '';
-      if (typeof normalizeNotificationText === 'function') {
-        return normalizeNotificationText(raw);
-      }
-      let fixed = raw;
-      if (/[ÃÂÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖÙÚÛÜÝÞß?]/.test(raw)) {
-        try {
-          const bytes = Uint8Array.from(Array.from(raw).map(ch => ch.charCodeAt(0) & 0xff));
-          const decoded = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
-          if (decoded && decoded !== raw) fixed = decoded;
-        } catch (_) {}
-      }
-      return fixed
-        .normalize('NFC')
-        .replace(/\r\n/g, '\n')
-        .replace(/[^\S\n]+/g, ' ')
-        .trim();
-    }
-    function gpEsc(s){
-      return gpNormalizeText(String(s??''))
-        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-        .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-    }
-
-    /* Very lightweight markdown ? HTML for AI messages */
-    function gpRenderMarkdown(raw){
-      let s = String(raw??'');
-
-      // code blocks
-      s = s.replace(/```[\w]*\n?([\s\S]*?)```/g,(_,c)=>`<pre><code>${gpEsc(c.trim())}</code></pre>`);
-      // inline code
-      s = s.replace(/`([^`]+)`/g,(_,c)=>`<code>${gpEsc(c)}</code>`);
-      // bold
-      s = s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
-      // italic
-      s = s.replace(/\*(.+?)\*/g,'<em>$1</em>');
-      // h3
-      s = s.replace(/^### (.+)$/gm,'<h3>$1</h3>');
-      // h4
-      s = s.replace(/^#### (.+)$/gm,'<h4>$1</h4>');
-      // hr
-      s = s.replace(/^---+$/gm,'<hr>');
-      // unordered list
-      s = s.replace(/^[•\-\*] (.+)$/gm,'<li>$1</li>');
-      s = s.replace(/(<li>.*<\/li>(\n|$))+/g, m=>'<ul>'+m+'</ul>');
-      // numbered list
-      s = s.replace(/^\d+\. (.+)$/gm,'<li>$1</li>');
-      // paragraphs — split on blank lines
-      const blocks = s.split(/\n{2,}/);
-      s = blocks.map(b=>{
-        b = b.trim();
-        if(!b) return '';
-        if(/^<(h[34]|ul|ol|pre|hr)/.test(b)) return b;
-        // single newlines inside paragraph ? <br>
-        return '<p>'+b.replace(/\n/g,'<br>')+'</p>';
-      }).join('');
-      return s;
-    }
-
-    /* -- Conv management ------------------------------------- */
-    function gpEnsureConvs(){
-      if(!gpConvs.length){
-        const c = {id:gpMakeId(), title:'Chat 1', messages:[]};
-        gpConvs.push(c);
-        gpActiveId = c.id;
-      }
-      if(!gpConvs.find(c=>c.id===gpActiveId)){
-        gpActiveId = gpConvs[0].id;
-      }
-    }
-    function gpActiveConv(){
-      gpEnsureConvs();
-      return gpConvs.find(c=>c.id===gpActiveId)||gpConvs[0];
-    }
-    function gpActivateLegacyMirrorTab(){
-      try{
-        if(typeof ensureAiChatTabs !== 'function' || typeof persistAiChatTabs !== 'function') return;
-        gpEnsureConvs();
-        const cid = gpActiveId || '';
-        if(!cid) return;
-        ensureAiChatTabs();
-        let t = aiChatTabs.find(function(x){ return x.id === cid; });
-        const conv = gpActiveConv();
-        if(!t){
-          t = { id: cid, title: (conv && conv.title) ? conv.title : 'Chat', messages: [] };
-          aiChatTabs.push(t);
-          if(aiChatTabs.length > 40) aiChatTabs = aiChatTabs.slice(-40);
-        } else if(conv && conv.title){ t.title = conv.title; }
-        aiChatActiveTabId = cid;
-        persistAiChatTabs();
-      }catch(_e){}
-    }
-
-
-    /* Public: new conversation */
-    window.gpNewConversation = function(){
-      gpEnsureConvs();
-      const n = gpConvs.length+1;
-      const c = {id:gpMakeId(), title:'Chat '+n, messages:[]};
-      gpConvs.push(c);
-      gpActiveId = c.id;
-      gpActivateLegacyMirrorTab();
-      gpSave();
-      gpRender();
-      const ta = document.getElementById('gp-textarea');
-      if(ta) ta.focus();
-    };
-
-    /* Public: switch conversation */
-    window.gpSwitchConv = function(id){
-      gpActiveId = id;
-      gpActivateLegacyMirrorTab();
-      gpSave();
-      gpRender();
-    };
-
-    /* Public: delete conversation */
-    window.gpDeleteConv = function(id, ev){
-      if(ev){ ev.stopPropagation(); }
-      if(gpConvs.length<=1){
-        gpConvs[0].messages=[];
-        gpConvs[0].title='Chat 1';
-        gpActivateLegacyMirrorTab();
-        gpSave(); gpRender(); return;
-      }
-      gpConvs = gpConvs.filter(c=>c.id!==id);
-      if(gpActiveId===id) gpActiveId=gpConvs[0].id;
-      gpActivateLegacyMirrorTab();
-      gpSave(); gpRender();
-    };
-
-    /* Public: clear current conv */
-    window.gpClearCurrentConv = function(){
-      const c=gpActiveConv();
-      c.messages=[];
-      c.title='Cuộc trò chuyện mới';
-      gpActivateLegacyMirrorTab();
-      gpSave(); gpRender();
-    };
-
-    /* -- Sidebar toggle -------------------------------------- */
-    window.gpToggleSidebar = function(){
-      const sb = document.getElementById('gp-sidebar');
-      if(!sb) return;
-      // on mobile use mobile-open class instead
-      if(window.innerWidth<=680){
-        sb.classList.toggle('mobile-open');
-      } else {
-        gpSidebarOpen = !gpSidebarOpen;
-        sb.classList.toggle('collapsed', !gpSidebarOpen);
-      }
-    };
-
-    /* -- Textarea autosize ----------------------------------- */
-    window.gpAutosizeTextarea = function(el){
-      el.style.height = 'auto';
-      el.style.height = Math.min(el.scrollHeight, 160)+'px';
-    };
-
-    /* -- Keyboard handler ------------------------------------ */
-    window.gpTextareaKeydown = function(e){
-      if(e.key==='Enter' && !e.shiftKey){
-        e.preventDefault();
-        gpSend();
-      }
-    };
-
-    /* -- Quick prompt ---------------------------------------- */
-    window.gpSendQuick = function(text){
-      const ta = document.getElementById('gp-textarea');
-      if(ta){ ta.value=text; gpAutosizeTextarea(ta); }
-      gpSend();
-    };
-
-    /* -- Scroll to bottom ------------------------------------ */
-    function gpScrollBottom(){
-      const w = document.getElementById('gp-messages-wrap');
-      if(w) setTimeout(()=>{ w.scrollTop=w.scrollHeight; },40);
-    }
-
-    /* -- Render sidebar conv list ---------------------------- */
-    function gpRenderSidebar(){
-      const list = document.getElementById('gp-conv-list');
-      if(!list) return;
-      if(!gpConvs.length){ list.innerHTML=''; return; }
-
-      // Group: Today / Earlier (simple: all in "Today" for now)
-      let html = '<div class="gp-conv-group-label">Hôm nay</div>';
-      html += [...gpConvs].reverse().map(c=>{
-        const active = c.id===gpActiveId ? ' active':'';
-        const title = gpEsc(c.title||'Cu?c trò chuy?n');
-        return `<div class="gp-conv-item${active}" onclick="gpSwitchConv('${c.id}')">
-          <span class="gp-conv-title">${title}</span>
-          <button class="gp-conv-del" onclick="gpDeleteConv('${c.id}',event)" title="Xóa">
-            <svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12"><path d="M6 2h4a1 1 0 00-2 0H6a1 1 0 000 2h1v8H6a1 1 0 100 2h4a1 1 0 100-2H9V4h1a1 1 0 100-2z"/></svg>
-            ×
-          </button>
-        </div>`;
-      }).join('');
-      list.innerHTML = html;
-    }
-
-    /* -- Render messages ------------------------------------- */
-    function gpRenderMessages(){
-      const wrap = document.getElementById('gp-messages-inner');
-      if(!wrap) return;
-      const conv = gpActiveConv();
-      const msgs = conv&&Array.isArray(conv.messages)?conv.messages:[];
-
-      // Update topbar title
-      const titleEl = document.getElementById('gp-conv-title');
-      if(titleEl) titleEl.textContent = conv?.title||'Cuộc trò chuyện mới';
-
-      if(!msgs.length && !gpThinking){
-        // Show welcome screen
-        wrap.innerHTML = `
-          <div class="gp-welcome" id="gp-welcome">
-            <div class="gp-welcome-icon"><img src="${MVK_AI_ICON_TILE}" onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='${MVK_AI_ICON_TILE_ALT}';return;}this.onerror=null;this.src='${MVK_AI_ICON_TILE_FALLBACK}';" alt="" class="mvk-ai-welcome-tile" width="60" height="60"/></div>
-            <div class="gp-welcome-title">Xin chào! Tôi có thể giúp gì?</div>
-            <div class="gp-welcome-sub">MV Klass AI hiểu dữ liệu lớp học của bạn — học viên, điểm danh, học phí, lịch dạy. Hãy hỏi bất cứ điều gì.</div>
-            <div class="gp-suggestion-grid">
-              <button class="gp-suggestion" onclick="gpSendQuick('Tổng quan hôm nay — điểm danh, học phí, lịch dạy')">
-                <div class="gp-suggestion-icon">LD</div>
-                <div class="gp-suggestion-text">Tổng quan hôm nay</div>
-                <div class="gp-suggestion-hint">Điểm danh, học phí, lịch dạy</div>
-              </button>
-              <button class="gp-suggestion" onclick="gpSendQuick('Danh sách học viên chưa đóng học phí tháng này')">
-                <div class="gp-suggestion-icon">HP</div>
-                <div class="gp-suggestion-text">Ai chưa đóng học phí?</div>
-                <div class="gp-suggestion-hint">Xem nợ học phí theo lớp</div>
-              </button>
-              <button class="gp-suggestion" onclick="gpSendQuick('Học viên nào vắng nhiều nhất trong 30 ngày qua?')">
-                <div class="gp-suggestion-icon">DD</div>
-                <div class="gp-suggestion-text">Ai vắng nhiều nhất?</div>
-                <div class="gp-suggestion-hint">30 ngày gần nhất</div>
-              </button>
-              <button class="gp-suggestion" onclick="gpSendQuick('Ai vắng hôm nay? Liệt kê theo lớp')">
-                <div class="gp-suggestion-icon">DD</div>
-                <div class="gp-suggestion-text">Vắng hôm nay</div>
-                <div class="gp-suggestion-hint">Danh sách theo từng lớp</div>
-              </button>
-            </div>
-          </div>`;
-        return;
-      }
-
-      let html = '';
-      msgs.forEach(m=>{
-        const role = m.role==='user'?'user':'assistant';
-        if(role==='user'){
-          html += `<div class="gp-msg-row user">
-            <div class="gp-bubble user">${gpEsc(m.text||'').replace(/\n/g,'<br>')}</div>
-          </div>`;
-        } else {
-          // assistant
-          const hasTgts = Array.isArray(m.targets)&&m.targets.length;
-          const bodyHtml = hasTgts
-            ? gpRenderMarkdown((typeof stripFlattenedAiListFromText==='function'?stripFlattenedAiListFromText(String(m.text||'')):String(m.text||''))) + gpBuildTargetCards(m.targets)
-            : gpRenderMarkdown(String(m.text||''));
-
-          const mid = gpEsc(m.id||'');
-          const fb = mid
-            ? `<div class="gp-msg-tools">
-                <button class="gp-tool-btn" title="Sao chép" onclick="gpCopyMsg('${mid}')">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3a1 1 0 011-1h7"/></svg>
-                </button>
-                <button class="gp-tool-btn" title="Hữu ích" onclick="gpFeedback('up','${mid}',this)">Hữu ích</button>
-                <button class="gp-tool-btn" title="Chưa ổn" onclick="gpFeedback('down','${mid}',this)">Chưa ổn</button>
-              </div>`
-            : '';
-
-          html += `<div class="gp-msg-row assistant">
-            <div class="gp-avatar ai"><img src="${MVK_AI_ICON_ROBOT}" onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='${MVK_AI_ICON_ROBOT_ALT}';return;}this.onerror=null;this.src='${MVK_AI_ICON_ROBOT_FALLBACK}';" alt="" class="mvk-ai-avatar-bot" width="16" height="16"/></div>
-            <div class="gp-bubble assistant">
-              <div class="gp-ai-body" data-mid="${mid}">${bodyHtml}${fb}</div>
-            </div>
-          </div>`;
-        }
-      });
-
-      // thinking indicator
-      if(gpThinking){
-        html += `<div class="gp-msg-row assistant thinking">
-          <div class="gp-avatar ai"><img src="${MVK_AI_ICON_ROBOT}" onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='${MVK_AI_ICON_ROBOT_ALT}';return;}this.onerror=null;this.src='${MVK_AI_ICON_ROBOT_FALLBACK}';" alt="" class="mvk-ai-avatar-bot" width="16" height="16"/></div>
-          <div class="gp-bubble assistant">
-            <div class="gp-thinking">
-              <span class="gp-thinking-text">Ðang suy nghi</span>
-              <span class="gp-thinking-dots"><span></span><span></span><span></span></span>
-            </div>
-          </div>
-        </div>`;
-      }
-
-      wrap.innerHTML = html;
-      gpScrollBottom();
-    }
-
-    /* Build target cards HTML */
-    function gpBuildTargetCards(targets){
-      if(!targets||!targets.length) return '';
-      const cards = targets.slice(0,40).map(t=>{
-        const name = gpEsc(t.name||t.student_name||'');
-        const phoneRaw = gpNormalizeText(t.phone||t.student_phone||'');
-        const phone = gpEsc(phoneRaw);
-        const msg = gpEsc(t.message||t.note||'');
-        const status = gpEsc(t.status||'');
-        let actions = '';
-        if(phoneRaw){
-          const zaloHref = 'https://zalo.me/'+String(phoneRaw).replace(/\D/g,'');
-          actions += `<button type="button" class="gp-target-btn zalo" onclick='openZaloSmart(${JSON.stringify(String(t.phone||t.student_phone||''))}, ${JSON.stringify(zaloHref)}, ${JSON.stringify(String(t.message||t.note||''))})'>Copy + Zalo</button>`;
-        }
-        if(status){
-          actions += `<button class="gp-target-btn" onclick="gpMarkContacted('${gpEsc(t.id||'')}')">Đã liên hệ</button>`;
-        }
-        return `<div class="gp-target-card">
-          <div class="gp-target-card-name">${name}</div>
-          ${phone?`<div class="gp-target-card-meta">${phone}${status?' · '+status:''}</div>`:''}
-          ${msg?`<div class="gp-target-card-msg">${msg}</div>`:''}
-          ${actions?`<div class="gp-target-card-actions">${actions}</div>`:''}
-        </div>`;
-      }).join('');
-      return `<div class="gp-target-list">${cards}</div>`;
-    }
-
-    /* -- Full render ----------------------------------------- */
-    function gpRender(){
-      gpRenderSidebar();
-      gpRenderMessages();
-    }
-
-    /* -- Feedback / copy ------------------------------------- */
-    window.gpFeedback = function(dir, mid, btn){
-      // Delegate to existing sendAiChatFeedback if available
-      if(typeof sendAiChatFeedback==='function') sendAiChatFeedback(dir, mid);
-      if(btn){ btn.disabled=true; btn.style.color=dir==='up'?'#16a34a':'#dc2626'; }
-    };
-    window.gpCopyMsg = function(mid){
-      const el = document.querySelector(`[data-mid="${mid}"]`);
-      if(!el) return;
-      const text = el.innerText||el.textContent||'';
-      navigator.clipboard?.writeText(text).then(()=>{
-        if(typeof showAppToast==='function') showAppToast('Đã sao chép!');
-      }).catch(()=>{});
-    };
-    window.gpMarkContacted = function(id){
-      if(typeof showAppToast==='function') showAppToast('Đã đánh dấu liên hệ.');
-    };
-
-    /* -- Send ------------------------------------------------ */
-    window.gpSend = function(){
-      if(typeof isAdmin==='function' && !isAdmin()){
-        if(typeof showAppToast==='function') showAppToast('Chỉ tài khoản quản trị mới dùng được MV Klass AI.');
-        return;
-      }
-      const ta = document.getElementById('gp-textarea');
-      if(!ta) return;
-      const text = ta.value.trim();
-      if(!text || gpThinking) return;
-
-      gpEnsureConvs();
-      const conv = gpActiveConv();
-      gpActivateLegacyMirrorTab();
-
-      // Add user message
-      conv.messages.push({role:'user', text});
-
-      // Auto-title from first message
-      if(conv.messages.filter(m=>m.role==='user').length===1){
-        conv.title = text.replace(/[^\w\s\u00C0-\u024F\u0300-\u036F\u1E00-\u1EFF]/g,'').trim().slice(0,38)||'Cu?c trò chuy?n';
-      }
-
-      ta.value='';
-      ta.style.height='auto';
-      gpThinking=true;
-      gpSave();
-      gpRender();
-
-      // Disable send btn
-      const sendBtn = document.getElementById('gp-send-btn');
-      if(sendBtn) sendBtn.disabled=true;
-
-      // -- Delegate to existing AI function --
-      // We reuse the existing sendAiChatFromAdminInput logic by injecting into the
-      // legacy input and calling the real function, then capturing output via
-      // overriding appendAiChatHistory temporarily.
-
-      // Inject into legacy textarea so the existing AI pipeline runs
-      const legacyInput = document.getElementById('ai-admin-input');
-      if(legacyInput){ legacyInput.value = text; }
-
-      // Wrap appendAiChatHistory: ch? d?ng b? assistant t? legacy tab (dúng id tin nh?n / targets)
-      const origAppend = window.appendAiChatHistory;
-      window.appendAiChatHistory = function(role, respText, extras){
-        if(typeof origAppend==='function') origAppend(role, respText, extras);
-        if(role!=='user'){
-          var tab = (typeof getActiveAiChatTab==='function') ? getActiveAiChatTab() : null;
-          var last = tab && Array.isArray(tab.messages) && tab.messages.length ? tab.messages[tab.messages.length - 1] : null;
-          if(last && last.role==='assistant'){
-            var entry = { role:'assistant', text: String(last.text||'').trim(), id: last.id || gpMakeId() };
-            if(Array.isArray(last.targets) && last.targets.length) entry.targets = last.targets.slice(0,80);
-            conv.messages.push(entry);
-            if(conv.messages.length>GP_MAX_MSG) conv.messages = conv.messages.slice(-GP_MAX_MSG);
-          }
-          window.appendAiChatHistory = origAppend;
-          gpThinking=false;
-          if(sendBtn) sendBtn.disabled=false;
-          gpSave();
-          gpRender();
-        }
-      };
-
-      // Also intercept setAiChatSendingUi to sync our send button
-      const origSendingUi = window.setAiChatSendingUi;
-      window.setAiChatSendingUi = function(isSending){
-        if(typeof origSendingUi==='function') origSendingUi(isSending);
-        if(!isSending && gpThinking){
-          // fallback: if thinking still on after UI reset, stop it
-          setTimeout(()=>{
-            if(gpThinking){
-              gpThinking=false;
-              if(sendBtn) sendBtn.disabled=false;
-              window.appendAiChatHistory = origAppend;
-              gpRender();
-            }
-          }, 200);
-        }
-      };
-
-      // Trigger the real AI call
-      if(typeof sendAiChatFromAdminInput==='function'){
-        sendAiChatFromAdminInput();
-      } else {
-        // Fallback if function not yet available
-        gpThinking=false;
-        if(sendBtn) sendBtn.disabled=false;
-        conv.messages.push({role:'assistant', text:'Trợ lý AI chưa sẵn sàng. Vui lòng thử lại.', id:gpMakeId()});
-        gpSave(); gpRender();
-        window.appendAiChatHistory = origAppend;
-      }
-    };
-
-    /* -- Init (g?i t? showTab khi m? tab MV Klass AI) ----------------- */
-    function gpInit(){
-      gpLoad();
-      gpEnsureConvs();
-      gpActivateLegacyMirrorTab();
-      gpRender();
-    }
-    window.gpInit = gpInit;
-    window.__gpGetActiveAiTabId = function(){ return gpActiveId || ''; };
-
-  })();
-
 
 let SUPABASE_URL = APP.supabase.url;
 let KEY = APP.supabase.anonKey;
@@ -21302,7 +19119,7 @@ const AUTH_APP_BASE_URL = String((APP.auth && APP.auth.appBaseUrl) || 'https://m
 const AUTH_CALLBACK_PATH = String((APP.auth && APP.auth.callbackPath) || '/app').trim() || '/app';
 const TAB_STORAGE_KEY = (APP.storage && APP.storage.tabKey) || 'mvk-last-tab';
 const WORKSPACE_MODULE_STORAGE_KEY = 'mvk-last-workspace-module';
-const TAB_IDS = ['dashboard', 'attendance', 'work', 'classes', 'students', 'tuition', 'bank', 'schedule', 'analytics', 'portal-admin', 'portal-library-admin', 'portal-users-admin', 'leaderboard', 'consult'];
+const TAB_IDS = ['dashboard', 'attendance', 'classes', 'students', 'tuition', 'bank', 'schedule', 'analytics', 'portal-admin', 'portal-library-admin', 'portal-users-admin', 'leaderboard', 'consult'];
 const WORKSPACE_MODULE_IDS = ['admin', 'portal'];
 let authRememberMe = false;
 
@@ -21439,6 +19256,9 @@ function getRememberedTab() {
 
 function normalizeTabForRole(tab) {
   let t = TAB_IDS.includes(tab) ? tab : 'dashboard';
+  if (t === 'portal-admin' || t === 'portal-library-admin' || t === 'portal-users-admin') {
+    t = 'dashboard';
+  }
   if (isTeacher() && (t === 'students' || t === 'classes' || t === 'tuition' || t === 'bank' || t === 'analytics' || t === 'portal-admin' || t === 'portal-library-admin' || t === 'portal-users-admin' || t === 'leaderboard' || t === 'consult')) {
     t = 'attendance';
   }
@@ -21547,12 +19367,12 @@ async function verifyAdminRole() {
   currentPortalStatus = String(rows[0].portal_status || 'active').trim().toLowerCase();
   if (!['pending', 'active', 'blocked'].includes(currentPortalStatus)) currentPortalStatus = 'active';
   currentPortalFreeGroup = portalNormalizeFreeGroup(rows[0].portal_free_group || 'entrance_10');
-  if (role !== 'admin' && role !== 'teacher' && role !== 'student') return null;
+  if (role !== 'admin' && role !== 'student') return null;
   return role;
 }
 
 function isTeacher() {
-  return currentRole === 'teacher';
+  return false;
 }
 
 function isAdmin() {
@@ -22231,42 +20051,10 @@ function promptPasswordApp(options = {}) {
 
 async function loadTeacherClasses() {
   teacherClasses = [];
-  if (!isTeacher()) return;
-  ensureUserObject();
-  const uid = currentSession?.user?.id;
-  if (!uid) return;
-  const r = await fetch(
-    SUPABASE_URL + '/rest/v1/teacher_classes?select=class_name&teacher_id=eq.' + encodeURIComponent(uid),
-    { headers: getHeaders(), cache: 'no-store' }
-  );
-  if (!r.ok) return;
-  let rows = [];
-  try { rows = await r.json(); } catch (e) { rows = []; }
-  teacherClasses = Array.isArray(rows)
-    ? rows.map(x => String(x && x.class_name ? x.class_name : '').trim()).filter(Boolean)
-    : [];
-  try {
-    const classes = getAttendanceFilterClasses();
-    if (!classes.includes(activeClass)) activeClass = 'All';
-    renderClassFilter();
-  } catch (e) {}
 }
 
 function applyRoleUI() {
   if (currentRole == null || !currentSession?.access_token) return;
-  const teacherAllowedTabs = new Set(['dashboard', 'attendance', 'work', 'schedule']);
-  const teacherHiddenTabBtnIds = [
-    'tab-btn-students',
-    'tab-btn-classes',
-    'tab-btn-tuition',
-    'tab-btn-bank',
-    'tab-btn-analytics',
-    'tab-btn-portal-admin',
-    'tab-btn-portal-library-admin',
-    'tab-btn-portal-users-admin',
-    'tab-btn-leaderboard',
-    'tab-btn-consult'
-  ];
   const setVisible = (btnId, tabId, visible) => {
     const btn = document.getElementById(btnId);
     const tab = document.getElementById(tabId);
@@ -22284,53 +20072,21 @@ function applyRoleUI() {
     if (!sectionEl) return;
     sectionEl.style.display = sectionHasVisibleTabs(tabBtnIds) ? '' : 'none';
   };
-  setVisible('tab-btn-dashboard', 'tab-dashboard', isAdmin() || isTeacher());
-  setVisible('tab-btn-attendance', 'tab-attendance', isAdmin() || isTeacher());
+  setVisible('tab-btn-dashboard', 'tab-dashboard', isAdmin());
+  setVisible('tab-btn-attendance', 'tab-attendance', isAdmin());
   setVisible('tab-btn-students', 'tab-students', isAdmin());
   setVisible('tab-btn-classes', 'tab-classes', isAdmin());
   setVisible('tab-btn-tuition', 'tab-tuition', isAdmin());
   setVisible('tab-btn-bank', 'tab-bank', isAdmin());
-  setVisible('tab-btn-schedule', 'tab-schedule', isAdmin() || isTeacher());
+  setVisible('tab-btn-schedule', 'tab-schedule', isAdmin());
   setVisible('tab-btn-analytics', 'tab-analytics', isAdmin());
-  setVisible('tab-btn-portal-admin', 'tab-portal-admin', isAdmin());
+  setVisible('tab-btn-portal-admin', 'tab-portal-admin', false);
   setVisible('tab-btn-portal-library-admin', 'tab-portal-library-admin', false);
   setVisible('tab-btn-portal-users-admin', 'tab-portal-users-admin', false);
   setVisible('tab-btn-leaderboard', 'tab-leaderboard', isAdmin());
   setVisible('tab-btn-consult', 'tab-consult', isAdmin());
-  const aiPanelEl = document.getElementById('ai-chat-panel');
-  if (aiPanelEl && !isAdmin()) {
-    aiPanelEl.classList.remove('open');
-    aiPanelEl.setAttribute('aria-hidden', 'true');
-  }
-  const teacherReadOnlyHint = document.getElementById('teacher-readonly-hint');
-  if (teacherReadOnlyHint) teacherReadOnlyHint.style.display = isTeacher() ? 'block' : 'none';
-  const feeSection = document.getElementById('students-fee-section');
-  if (feeSection) feeSection.style.display = isTeacher() ? 'none' : '';
-  const addSection = document.getElementById('students-add-section');
-  if (addSection) addSection.style.display = isTeacher() ? 'none' : '';
-  const classManagerSection = document.getElementById('students-class-manager-section');
-  if (classManagerSection) classManagerSection.style.display = isTeacher() ? 'none' : '';
-  setVisible('tab-btn-work', 'tab-work', isAdmin() || isTeacher());
-  if (isTeacher()) {
-    document.body.classList.add('role-teacher');
-    document.body.classList.remove('role-admin');
-    teacherHiddenTabBtnIds.forEach((btnId) => {
-      const btnEl = document.getElementById(btnId);
-      if (btnEl) btnEl.style.setProperty('display', 'none', 'important');
-    });
-    TAB_IDS.forEach((id) => {
-      if (teacherAllowedTabs.has(id)) return;
-      const tabEl = document.getElementById('tab-' + id);
-      if (tabEl) tabEl.style.display = 'none';
-    });
-  } else {
-    document.body.classList.remove('role-teacher');
-    if (isAdmin()) document.body.classList.add('role-admin');
-    teacherHiddenTabBtnIds.forEach((btnId) => {
-      const btnEl = document.getElementById(btnId);
-      if (btnEl) btnEl.style.removeProperty('display');
-    });
-  }
+  document.body.classList.remove('role-teacher');
+  if (isAdmin()) document.body.classList.add('role-admin');
   setSectionVisible('sidebar-section-main', [
     'tab-btn-dashboard',
     'tab-btn-attendance',
@@ -22338,32 +20094,19 @@ function applyRoleUI() {
     'tab-btn-classes',
     'tab-btn-schedule'
   ]);
-  setSectionVisible('sidebar-section-work', ['tab-btn-work']);
   setSectionVisible('sidebar-section-finance', ['tab-btn-tuition', 'tab-btn-bank']);
   setSectionVisible('sidebar-section-report', [
     'tab-btn-analytics',
-    'tab-btn-portal-admin',
-    'tab-btn-portal-library-admin',
-    'tab-btn-portal-users-admin',
     'tab-btn-leaderboard',
     'tab-btn-consult'
   ]);
   setSectionVisible('sidebar-section-account', ['tab-btn-logout']);
   if (isAdmin()) {
-    startAdminCheckInPoll();
     startConsultLeadsPoll();
     loadConsultationLeads(false).catch(() => {});
   } else {
-    stopAdminCheckInPoll();
     stopConsultLeadsPoll();
-    const b = document.getElementById('tab-work-badge');
-    if (b) b.style.display = 'none';
     updateConsultTabBadge();
-  }
-  if (isTeacher() || isAdmin()) {
-    startAutoAbsenceWatch();
-  } else {
-    stopAutoAbsenceWatch();
   }
   syncSidebarEdgeHoverAvailability();
 }
@@ -26538,18 +24281,7 @@ function showModuleChoiceUI() {
     showLoginUI();
     return;
   }
-  runAfterAuthLoadingMinimum(() => {
-    hideAuthLoadingNow();
-    const loginEl = document.getElementById('login-screen');
-    if (loginEl) loginEl.style.display = 'none';
-    const shell = document.getElementById('app-shell');
-    if (shell) shell.style.display = 'none';
-    hideStudentExamPortalUI();
-    const chooser = document.getElementById('module-choice-screen');
-    if (chooser) chooser.style.display = 'flex';
-    document.body.classList.remove('role-student', 'menu-edge-active');
-    closeSidebarMenu();
-  });
+  void openAdminDashboardModule();
 }
 
 async function openAdminDashboardModule() {
@@ -26668,7 +24400,7 @@ async function signInWithPassword() {
     return;
   }
   adminShellBooted = false;
-  showModuleChoiceUI();
+  await openAdminDashboardModule();
   setLoginSubmitBusy(false);
 }
 
@@ -27054,11 +24786,8 @@ async function runBoot() {
   await initFcmBalanceNotifications();
   await loadPaymentConfigFromSupabase();
   await loadSettingsFromSupabase();
-  await runAutoAbsenceJob();
-  await loadWorkCheckIns();
   if (isAdmin()) {
     ensureAdminBrowserNotifications();
-    startAdminCheckInPoll();
   }
   invalidateAnalyticsCache();
   await loadStudents();
@@ -27154,16 +24883,7 @@ async function initAuth() {
           return;
         }
         adminShellBooted = false;
-        const rememberedModule = getRememberedWorkspaceModule();
-        if (rememberedModule === 'portal') {
-          await openStudentPortalModule();
-          return;
-        }
-        if (rememberedModule === 'admin') {
-          await openAdminDashboardModule();
-          return;
-        }
-        showModuleChoiceUI();
+        await openAdminDashboardModule();
         return;
       }
     } catch (e) {}
@@ -28155,9 +25875,11 @@ function getAnalyticsClassFilter() {
 function filterAnalyticsRowsByClass(rows) {
   const cf = getAnalyticsClassFilter();
   if (!cf || cf === 'All') return rows.slice();
+  const cfKey = normalizeClassKeyForFeeLookup(cf);
   return rows.filter(r => {
-    const cn = (r.students && r.students.class_name) ? r.students.class_name : 'No class';
-    return cn === cf;
+    const cn = resolveCanonicalClassName(getAttendanceClassName(r));
+    if (cn === cf) return true;
+    return !!(cfKey && normalizeClassKeyForFeeLookup(cn) === cfKey);
   });
 }
 
@@ -28167,7 +25889,7 @@ async function fetchAllAttendanceAnalytics() {
   const limit = 1000;
   for (;;) {
     const r = await fetch(
-      SUPABASE_URL + '/rest/v1/attendance?select=student_id,date,status,students(name,class_name)&order=date.asc&limit=' + limit + '&offset=' + offset,
+      SUPABASE_URL + '/rest/v1/attendance?select=student_id,date,status,class_name,students(name,class_name)&order=date.asc&limit=' + limit + '&offset=' + offset,
       { headers: { ...getHeaders(), Accept: 'application/json' }, cache: 'no-store' }
     );
     const text = await r.text();
@@ -32689,15 +30411,21 @@ function buildStudentAttendanceStats(rows) {
   rows.forEach(r => {
     const id = r.student_id;
     if (!id) return;
+    const attClass = resolveCanonicalClassName(getAttendanceClassName(r));
+    const classDisp = displayClassVi(attClass);
     if (!byId[id]) {
       const st = r.students || {};
       byId[id] = {
         id,
         name: st.name || 'Không rõ',
-        className: displayClassVi(st.class_name),
+        className: classDisp,
+        classSet: new Set(classDisp ? [classDisp] : []),
         p: 0,
         a: 0
       };
+    } else if (classDisp && byId[id].classSet && !byId[id].classSet.has(classDisp)) {
+      byId[id].classSet.add(classDisp);
+      byId[id].className = Array.from(byId[id].classSet).join(' | ');
     }
     if (r.status === 'present') byId[id].p++;
     else if (r.status === 'absent') byId[id].a++;
@@ -32706,7 +30434,7 @@ function buildStudentAttendanceStats(rows) {
     .map(s => {
       const t = s.p + s.a;
       const rate = t ? Math.round((s.p / t) * 1000) / 10 : 0;
-      return { ...s, total: t, rate };
+      return { id: s.id, name: s.name, className: s.className, p: s.p, a: s.a, total: t, rate };
     })
     .filter(s => s.total > 0);
 }
@@ -32896,8 +30624,8 @@ function renderRevenueAnalyticsCharts(rows) {
   rows
     .filter(r => r.status === 'present' && String(r.date || '').slice(0, 4) === String(currentYear))
     .forEach(r => {
-      const cls = (r.students && r.students.class_name) || 'No class';
-      const fee = Number(classFees[cls]) || 0;
+      const cls = resolveCanonicalClassName(getAttendanceClassName(r));
+      const fee = resolveFeeForClassName(cls);
       const m = parseInt(String(r.date || '').slice(5, 7), 10);
       if (Number.isFinite(m) && m >= 1 && m <= 12) monthVals[m - 1] += fee;
     });
@@ -32959,7 +30687,11 @@ function getRevenueReportPayload() {
   if (!_analyticsAttendanceRows || !_analyticsAttendanceRows.length) return { error: 'NO_CACHE' };
   let rows = _analyticsAttendanceRows.filter(r => r.status === 'present' && r.date && r.date.slice(0, 7) === month);
   if (clsFilter && clsFilter !== 'All') {
-    rows = rows.filter(r => ((r.students && r.students.class_name) || 'No class') === clsFilter);
+    const filterKey = normalizeClassKeyForFeeLookup(clsFilter);
+    rows = rows.filter(r => {
+      const cn = resolveCanonicalClassName(getAttendanceClassName(r));
+      return cn === clsFilter || (filterKey && normalizeClassKeyForFeeLookup(cn) === filterKey);
+    });
   }
   if (!rows.length) return { error: 'EMPTY' };
   const monthLabel = (function () {
@@ -32971,11 +30703,11 @@ function getRevenueReportPayload() {
   const byClass = {};
   const byStudent = {};
   rows.forEach(r => {
-    const className = (r.students && r.students.class_name) || 'No class';
+    const className = resolveCanonicalClassName(getAttendanceClassName(r));
     const classDisplay = displayClassVi(className);
     const studentId = String(r.student_id || '');
     const studentName = (r.students && r.students.name) || 'Không rõ';
-    const fee = Number(classFees[className]) || 0;
+    const fee = resolveFeeForClassName(className);
     const dateIso = r.date || '';
     const dateDisplay = (function () {
       const d = new Date(dateIso + 'T12:00:00');
@@ -33898,8 +31630,6 @@ async function normalizeClassAliasesAcrossData(options = {}) {
 
       await remapStudentsClassLabel(oldName, newName);
       await remapAttendanceClassLabel(oldName, newName);
-      await remapTeacherClassesLabel(oldName, newName);
-      await remapTeacherCheckInsClassLabel(oldName, newName);
       await remapClassPaymentLinksLabel(oldName, newName);
       registerClassRenameAlias(oldName, newName);
       touched += 1;
@@ -34610,7 +32340,14 @@ async function insertPaymentHistory(studentId, sessionsPaid, amountVnd, paidAtIs
   const sessions_paid = Math.max(1, parseInt(sessionsPaid, 10) || 1);
   const amount_vnd = Math.max(0, parseInt(amountVnd, 10) || 0);
   const paid_at = paidAtIso || new Date().toISOString();
-  const row = { student_id: studentId, sessions_paid, amount_vnd, paid_at };
+  const row = {
+    student_id: studentId,
+    sessions_paid,
+    sessions_applied_to_charged: sessions_paid,
+    prepaid_topup_vnd: 0,
+    amount_vnd,
+    paid_at
+  };
   if (paymentChannel) row.payment_channel = String(paymentChannel);
   const cn = String(classNameOptional || '').trim();
   if (cn) row.class_name = cn;
@@ -34811,7 +32548,6 @@ async function loadStudents() {
   fillPaymentLinkClassOptions();
   updateStats();
   if (isAdmin()) {
-    void renderTeacherAssignPanel();
     void refreshLeaderboardManualScores()
       .then(() => {
         if (typeof isDashboardVisible === 'function' && isDashboardVisible()) renderDashboard();
@@ -36075,20 +33811,27 @@ async function saveClassStudentPicker() {
     btn.textContent = 'Đang chuyển...';
   }
   try {
+    const source = String(document.getElementById('class-student-picker-source')?.value || classStudentPickerSourceClass || 'all').trim();
+    const sourceKey = (source && source !== 'all' && source !== 'none') ? normalizeClassKeyForFeeLookup(source) : '';
     for (const sid of ids) {
       const st = (students || []).find(x => String(x && x.id || '') === sid);
       if (!st || isStudentAssignedToClass(st, className)) continue;
-      const nextClasses = [className];
+      let nextClasses = [className];
+      if (sourceKey) {
+        const existing = getStudentClasses(st).filter(c => normalizeClassKeyForFeeLookup(c) !== sourceKey);
+        nextClasses = Array.from(new Set([className, ...existing]));
+      }
       const r = await fetch(SUPABASE_URL + '/rest/v1/students?id=eq.' + encodeURIComponent(sid), {
         method: 'PATCH',
         headers: getHeaders(),
-        body: JSON.stringify({ class_name: className, class_names: nextClasses })
+        body: JSON.stringify({ class_name: nextClasses[0] || className, class_names: nextClasses })
       });
       if (!(r.ok || r.status === 204)) throw new Error('Không lưu được học sinh: ' + String(st.name || sid));
     }
     closeClassStudentPicker();
     showAppToast(`Đã chuyển ${ids.length} học sinh vào lớp.`);
     await loadStudents();
+    await loadRevenue();
     renderClassManager();
     renderStudentClassSelectors(
       getSelectedClassValues(document.getElementById('new-class')),
@@ -36162,11 +33905,6 @@ function renderClassManagerActionBar(className, def, paused) {
 function renderClassManager() {
   const el = document.getElementById('class-mgr-list');
   if (!el) return;
-  if (isAdmin() && !teacherAssignLoaded && !teacherAssignLoading) {
-    preloadClassManagerTeacherData()
-      .then(() => renderClassManager())
-      .catch(e => console.warn('class manager teacher preload', e));
-  }
   const allClassNames = getClassOptions().filter(c => c && c !== 'No class');
   if (!allClassNames.length) {
     el.innerHTML = '<div class="empty">Chưa có lớp. Bấm "+ Tạo lớp mới" để thêm lớp.</div>';
@@ -36206,10 +33944,6 @@ function renderClassManager() {
     const scheduleHtml = scheduleItems.length
       ? scheduleItems.map(x => `<span class="class-mgr-chip">${escapeHtml(x.label)}</span>`).join('')
       : '<span class="class-mgr-chip muted">Chưa có lịch học</span>';
-    const teachers = teacherNamesForClassManager(className);
-    const teacherHtml = teachers.length
-      ? teachers.map(t => `<span class="class-mgr-chip">${escapeHtml(t)}</span>`).join('')
-      : '<span class="class-mgr-chip muted">Chưa phân công giáo viên</span>';
     const perSession = studentCount * fee;
     const perMonth = perSession * Math.max(0, sessionsPerWeek) * 4;
     return `<div class="class-mgr-row">
@@ -36232,10 +33966,6 @@ function renderClassManager() {
       <div class="class-mgr-section">
         <div class="class-mgr-section-title">Ngày học & giờ học</div>
         <div class="class-mgr-schedule-list">${scheduleHtml}</div>
-      </div>
-      <div class="class-mgr-section">
-        <div class="class-mgr-section-title">Giáo viên phụ trách</div>
-        <div class="class-mgr-teacher-list">${teacherHtml}</div>
       </div>
         ${roadmapHtml}
       <div class="class-mgr-actions">
@@ -37696,18 +35426,66 @@ async function reconcileOverchargedTuitionFromRows(rows) {
     const nk = normalizeClassKeyForFeeLookup(className);
     if (!nk) return;
     const expectedAbs = Math.max(0, parseInt(String(r.total || 0), 10) || 0);
+    const chargedRaw = Math.max(0, parseInt(String(r.chargedRaw || 0), 10) || 0);
+    const fee = Math.max(0, parseInt(String(r.fee || resolveFeeForClassName(className) || 0), 10) || 0);
     const key = sid + '||' + nk;
     if (seen.has(key)) return;
     seen.add(key);
-    targets.push({ sid, className, nk, expectedAbs });
+    targets.push({ sid, className, nk, expectedAbs, chargedRaw, fee });
   });
   if (!targets.length) return { fixed: 0, failed: 0 };
   let fixed = 0;
   let failed = 0;
   for (const t of targets) {
+    let creditPrepaidVnd = 0;
+    if (t.chargedRaw > t.expectedAbs && t.fee > 0) {
+      try {
+        const phRows = await api(
+          'GET',
+          'payment_history?select=class_name,sessions_paid,sessions_applied_to_charged&student_id=eq.' + encodeURIComponent(t.sid)
+        );
+        const paidForClass = (Array.isArray(phRows) ? phRows : [])
+          .filter(p => normalizeClassKeyForFeeLookup(String((p && p.class_name) || '')) === t.nk)
+          .reduce((sum, p) => {
+            const s = p && p.sessions_applied_to_charged != null ? p.sessions_applied_to_charged : (p && p.sessions_paid);
+            return sum + Math.max(0, parseInt(String(s || 0), 10) || 0);
+          }, 0);
+        if (paidForClass > t.expectedAbs) {
+          const excessPaidSessions = Math.min(t.chargedRaw - t.expectedAbs, paidForClass - t.expectedAbs);
+          creditPrepaidVnd = Math.max(0, excessPaidSessions * t.fee);
+        }
+      } catch (e) {}
+    }
     const ok = await persistStudentTuitionByClassAbsoluteVerified(t.sid, t.className, t.expectedAbs, t.nk);
     if (ok) {
       chargedByStudentClass[t.sid + '||' + t.nk] = t.expectedAbs;
+      if (creditPrepaidVnd > 0) {
+        try {
+          const stcRows = await api(
+            'GET',
+            'student_tuition_by_class?select=class_name,prepaid_balance_vnd&student_id=eq.' + encodeURIComponent(t.sid)
+          );
+          const matchRow = (Array.isArray(stcRows) ? stcRows : []).find(
+            row => normalizeClassKeyForFeeLookup(String((row && row.class_name) || '')) === t.nk
+          );
+          if (matchRow && matchRow.class_name) {
+            const nextPrep = Math.max(0, parseInt(String(matchRow.prepaid_balance_vnd || 0), 10) || 0) + creditPrepaidVnd;
+            await fetch(
+              SUPABASE_URL +
+                '/rest/v1/student_tuition_by_class?student_id=eq.' +
+                encodeURIComponent(t.sid) +
+                '&class_name=eq.' +
+                encodeURIComponent(String(matchRow.class_name)),
+              {
+                method: 'PATCH',
+                headers: getHeaders('return=minimal'),
+                body: JSON.stringify({ prepaid_balance_vnd: nextPrep, updated_at: new Date().toISOString() })
+              }
+            );
+            prepaidByStudentClass[t.sid + '||' + t.nk] = nextPrep;
+          }
+        } catch (e) {}
+      }
       fixed += 1;
     } else {
       failed += 1;
@@ -41895,7 +39673,6 @@ function renderDashboard() {
         const initials = String(item.classShort || 'XX').replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || 'XX';
         const hash = Array.from(item.classLabel || '').reduce((a, c) => a + c.charCodeAt(0), 0);
         const color = SCHED_COLORS[hash % SCHED_COLORS.length];
-        const teacher = isTeacher() ? 'Bạn' : 'Theo phân công';
         return `<tr onclick="openQuickAttendanceFromDashboard('${encodeURIComponent(item.classLabel)}', true)" style="cursor:pointer">
           <td>
             <div class="dash-v2-sched-cls">
@@ -41904,7 +39681,6 @@ function renderDashboard() {
             </div>
           </td>
           <td>${escapeHtml(item.start)} - ${escapeHtml(item.end)}</td>
-          <td>${escapeHtml(teacher)}</td>
           <td><span class="dash-v2-sched-status ${statusCls}">${escapeHtml(statusText)}</span></td>
         </tr>`;
       }).join('')
@@ -42014,15 +39790,6 @@ function renderDashboard() {
         <div class="dash-v2-greeting">${escapeHtml(greeting)}</div>
         <div class="dash-v2-sub">${escapeHtml(dateText)}</div>
       </div>
-      <div class="dash-v2-actions">
-        <button type="button" class="dash-v2-portal-link" onclick="openStudentPortalModule()">
-          Đi tới kho tài liệu
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <path d="m13 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-      </div>
     </div>
 
     <div class="dash-v2-kpis">
@@ -42072,7 +39839,7 @@ function renderDashboard() {
         </div>
         ${scheduleRows.length
           ? `<table class="dash-v2-sched">
-              <thead><tr><th>Lớp</th><th>Giờ</th><th>Giáo viên</th><th>Trạng thái</th></tr></thead>
+              <thead><tr><th>Lớp</th><th>Giờ</th><th>Trạng thái</th></tr></thead>
               <tbody>${schedHtml}</tbody>
             </table>`
           : `<div class="dash-empty">Hôm nay chưa có lịch lớp phù hợp vai trò hiện tại.</div>`}
@@ -42201,27 +39968,12 @@ function showTab(t, options = {}) {
     refreshDashboardData().catch(e => console.warn('showTab dashboard', e));
   }
   if (t === 'attendance') {
-    if (isTeacher()) {
-      loadTeacherClasses()
-        .then(() => refreshAbsentStreakWarnings())
-        .then(() => {
-          renderList();
-          updateStats();
-        })
-        .catch(e => console.warn('showTab attendance (teacher)', e));
-    } else {
-      refreshAbsentStreakWarnings()
-        .then(() => {
-          renderList();
-          updateStats();
-        })
-        .catch(e => console.warn('showTab attendance', e));
-    }
-  }
-  if (t === 'work') {
-    runAutoAbsenceJob()
-      .then(() => loadWorkCheckIns())
-      .catch(e => console.warn('showTab work', e));
+    refreshAbsentStreakWarnings()
+      .then(() => {
+        renderList();
+        updateStats();
+      })
+      .catch(e => console.warn('showTab attendance', e));
   }
   if (t === 'tuition') {
     loadRevenue().catch(e => console.warn('showTab tuition', e));
@@ -42797,33 +40549,6 @@ document.getElementById('login-form').addEventListener('submit', (e) => {
   else signInWithPassword();
 });
 
-(function bindTeacherCheckInButtons() {
-  const wrap = document.getElementById('work-teacher-wrap');
-  if (!wrap) return;
-  wrap.addEventListener('click', e => {
-    const btn = e.target.closest('button.btn-checkin-class[data-checkin-class]');
-    if (!btn || btn.disabled) return;
-    e.preventDefault();
-    let cn = '';
-    try {
-      cn = decodeURIComponent(btn.getAttribute('data-checkin-class') || '');
-    } catch (err) {
-      return;
-    }
-    if (!cn) return;
-    submitTeacherCheckIn(cn);
-  });
-})();
-
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden || !currentSession?.access_token) return;
-  if (isTeacher() || isAdmin()) {
-    runAutoAbsenceJob()
-      .then(() => loadWorkCheckIns())
-      .catch(e => console.warn('visibility work refresh', e));
-  }
-});
-
 function getPayTokenFromUrl() {
   try {
     return new URL(window.location.href).searchParams.get('payToken') || '';
@@ -43232,13 +40957,6 @@ function startMvkUiPolish() {
     attributeFilter: ['placeholder', 'title', 'aria-label', 'alt'],
     subtree: true
   });
-  let mvkRepairTicks = 0;
-  const mvkRepairTimer = setInterval(() => {
-    repairVietnameseUiText(document.body);
-    enhanceAppIcons(document.body);
-    mvkRepairTicks += 1;
-    if (mvkRepairTicks >= 20) clearInterval(mvkRepairTimer);
-  }, 1200);
 }
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', startMvkUiPolish);
@@ -43265,21 +40983,5 @@ if (document.readyState === 'loading') {
   await initAuth();
 })();
 </script>
-<button type="button" id="ai-chat-fab" class="ai-chat-fab" aria-label="Mở MV Klass AI" title="MV Klass AI" onclick="toggleAiChatWidget()" style="display:none"><img src="./assets/ai/icon-robot.png" onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='./assets/ai/icon-robot.jpg';return;}this.onerror=null;this.src='./assets/ai/icon-robot.svg';" alt="" class="mvk-ai-fab-icon"/></button>
-<section id="ai-chat-panel" class="ai-chat-panel" aria-label="Khung MV Klass AI" aria-hidden="true" style="display:none">
-  <div class="ai-chat-head">
-    <span>MV Klass AI</span>
-    <button type="button" class="ai-chat-btn" onclick="closeAiChatWidget()">Đóng</button>
-  </div>
-  <div id="ai-chat-body" class="ai-chat-body">
-    <div class="ai-chat-body-inner">
-      <div class="ai-chat-empty">Nhập câu hỏi để bắt đầu.</div>
-    </div>
-  </div>
-  <div class="ai-chat-input-row">
-    <textarea id="ai-chat-input" class="ai-chat-textarea" rows="1" placeholder="Nhắn tin… (Enter gửi, Shift+Enter xuống dòng)" onkeydown="onAiChatWidgetKeydown(event)" oninput="autosizeAiTextarea(this)"></textarea>
-    <button type="button" id="ai-chat-send-btn" class="btn-sm btn-save" onclick="sendAiChatFromInput()">Gửi</button>
-  </div>
-</section>
 </body>
 </html>

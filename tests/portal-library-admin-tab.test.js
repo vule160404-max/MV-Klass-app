@@ -17,23 +17,17 @@ function functionBlock(source, name, nextName) {
   return source.slice(start, end);
 }
 
-test('portal admin is consolidated into one sidebar tab with internal subtabs', () => {
+test('portal and library tabs and switchers are removed from admin UI', () => {
   const source = readSource();
 
-  assert.match(source, /id="tab-btn-portal-admin" onclick="showTab\('portal-admin'\)"[\s\S]*Quản trị portal/);
-  assert.match(source, /id="tab-btn-portal-library-admin" onclick="showTab\('portal-library-admin'\)" hidden/);
-  assert.match(source, /id="tab-btn-portal-users-admin" onclick="showTab\('portal-users-admin'\)" hidden/);
-  assert.match(source, /#tab-btn-portal-library-admin,\s*#tab-btn-portal-users-admin\s*\{\s*display: none !important;/);
+  assert.doesNotMatch(source, /id="tab-btn-portal-admin" onclick="showTab\('portal-admin'\)"/);
+  assert.doesNotMatch(source, /id="tab-btn-portal-library-admin" onclick="showTab\('portal-library-admin'\)"/);
+  assert.doesNotMatch(source, /id="tab-btn-portal-users-admin" onclick="showTab\('portal-users-admin'\)"/);
+  assert.match(source, /setVisible\('tab-btn-portal-admin', 'tab-portal-admin', false\)/);
   assert.match(source, /setVisible\('tab-btn-portal-library-admin', 'tab-portal-library-admin', false\)/);
   assert.match(source, /setVisible\('tab-btn-portal-users-admin', 'tab-portal-users-admin', false\)/);
-
-  assert.match(source, /class="website-admin-subtabs" role="tablist" aria-label="Quản trị portal"/);
-  assert.match(source, /id="website-admin-subtab-online"[\s\S]*>Đề online<\/button>/);
-  assert.match(source, /id="website-admin-subtab-library"[\s\S]*>Kho tài liệu<\/button>/);
-  assert.match(source, /id="website-admin-subtab-users"[\s\S]*>Tài khoản<\/button>/);
-  assert.match(source, /id="website-admin-panel-online"/);
-  assert.match(source, /id="website-admin-panel-library"/);
-  assert.match(source, /id="website-admin-panel-users"/);
+  assert.doesNotMatch(source, /class="workspace-switcher" onclick="openStudentPortalModule\(\)"/);
+  assert.doesNotMatch(source, /class="dash-v2-portal-link" onclick="openStudentPortalModule\(\)"/);
 });
 
 test('legacy portal admin tabs route into the consolidated portal admin subtabs', () => {
